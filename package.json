@@ -1,0 +1,53 @@
+{
+  "name": "vietnamese-number-to-words",
+  "version": "1.0.0",
+  "description": "Đọc số nguyên thành chữ tiếng Việt: 1234567 -> \"Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy\". Zero dependency, ESM + CJS, dùng cho hoá đơn / hợp đồng / phiếu thu.",
+  "keywords": [
+    "vietnamese",
+    "tieng-viet",
+    "number-to-words",
+    "doc-so",
+    "so-thanh-chu",
+    "doc-so-tien",
+    "vnd",
+    "currency",
+    "invoice",
+    "hoa-don",
+    "money",
+    "words",
+    "convert",
+    "vietnamese-number"
+  ],
+  "license": "MIT",
+  "author": "caovanthanh203",
+  "type": "module",
+  "main": "./src/core.cjs",
+  "module": "./src/index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/core.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "vietnamese-number-to-words": "bin/cli.mjs",
+    "docso": "bin/cli.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=14"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "sideEffects": false
+}
