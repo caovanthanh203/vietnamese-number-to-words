@@ -1,6 +1,6 @@
 {
   "name": "vietnamese-words-to-number",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Convert Vietnamese words to a number (words to number): \"Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy\" -> 1234567. Accepts accent-free text, BigInt, ESM + CJS + TypeScript.",
   "keywords": [
     "vietnamese-words-to-number",

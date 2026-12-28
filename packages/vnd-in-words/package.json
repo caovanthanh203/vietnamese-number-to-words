@@ -1,6 +1,6 @@
 {
   "name": "vnd-in-words",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Write VND amounts in words for invoices and contracts: UPPER CASE \"amount in words\" line, \"đồng chẵn\", cents, negative amounts and formatVnd(). Zero dependencies, ESM + CJS + TypeScript.",
   "keywords": [
     "vnd",

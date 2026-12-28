@@ -1,6 +1,6 @@
 {
   "name": "vietnamese-date-words",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Read dates in Vietnamese words: \"2025-03-15\" -> \"Ngày mười lăm tháng ba năm hai nghìn không trăm hai mươi lăm\", plus month/year text and weekday names. ESM + CJS + TypeScript.",
   "keywords": [
     "vietnamese-date-words",

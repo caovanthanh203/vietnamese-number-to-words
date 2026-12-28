@@ -1,6 +1,6 @@
 {
   "name": "vn-text-kit-monorepo",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Monorepo hub for the Vietnamese text/number packages: number to words, amounts in words, words to number, dates in words.",
   "workspaces": [
