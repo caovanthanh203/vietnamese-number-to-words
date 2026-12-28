@@ -5,11 +5,11 @@ Open Graph và JSON-LD (`SoftwareSourceCode` + `FAQPage`) để Google hiểu n�
 
 ## Đưa lên mạng
 
-1. Tạo repo GitHub (vd `caovanthanh203/vietnamese-number-to-words`), push code này lên.
-2. GitHub → Settings → Pages → Source: `main` / thư mục `/docs` → URL dạng
-   `https://caovanthanh203.github.io/vietnamese-number-to-words/`.
-3. Sửa `https://example.com/` trong `index.html` (thẻ `canonical`, `og:*`),
-   `robots.txt` và `sitemap.xml` thành URL thật.
-4. Thêm `homepage` + `repository` + `bugs` vào từng `packages/*/package.json` rồi publish bản mới
-   → npm hiển thị link repo (tăng độ tin cậy + điểm "quality" trong npm search).
-5. Google Search Console → thêm property → submit `sitemap.xml`.
+Repo đã có: <https://github.com/caovanthanh203/vietnamese-number-to-words> (nhánh `main`).
+
+1. Bật GitHub Pages: **Settings → Pages → Source: Deploy from a branch → Branch `main`, folder `/docs`**.
+2. URL sẽ là `https://caovanthanh203.github.io/vietnamese-number-to-words/`
+   (đã điền sẵn trong `index.html` — `canonical` + `og:url`, `robots.txt`, `sitemap.xml`).
+3. Submit `https://caovanthanh203.github.io/vietnamese-number-to-words/sitemap.xml`
+   lên Google Search Console.
+

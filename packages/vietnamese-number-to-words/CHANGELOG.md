@@ -11,6 +11,7 @@
 - `description` nêu rõ ESM+CJS+TypeScript+BigInt+CLI.
 - Chuyển repo sang **monorepo npm workspaces**: package này nằm ở `packages/vietnamese-number-to-words`,
   các package anh em: `so-thanh-chu`, `vnd-in-words`, `vietnamese-words-to-number`, `vietnamese-date-words`.
+- Thêm `repository` / `bugs` / `homepage` trỏ về GitHub: https://github.com/caovanthanh203/vietnamese-number-to-words
 - Không đổi API, không đổi hành vi — nâng cấp an toàn từ 1.0.x.
 
 ## 1.0.5
