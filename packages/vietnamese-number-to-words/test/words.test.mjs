@@ -35,29 +35,29 @@ const cases = [
   [1234567890, 'Một tỷ hai trăm ba mươi bốn triệu năm trăm sáu mươi bảy nghìn tám trăm chín mươi'],
 ];
 
-test('đọc số chuẩn', () => {
-  for (const [n, expected] of cases) assert.equal(toWords(n), expected, `số ${n}`);
+test('reads numbers correctly', () => {
+  for (const [n, expected] of cases) assert.equal(toWords(n), expected, `number ${n}`);
 });
 
-test('số âm', () => {
+test('negative numbers', () => {
   assert.equal(toWords(-5000), 'Âm năm nghìn');
   assert.equal(toWords('-21'), 'Âm hai mươi mốt');
 });
 
-test('chuỗi có dấu phân cách', () => {
+test('strings with separators', () => {
   assert.equal(toWords('1.234.567'), 'Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy');
   assert.equal(toWords('1,234,567'), 'Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy');
   assert.equal(toWords(' 007 '), 'Bảy');
   assert.equal(toWords('0'), 'Không');
 });
 
-test('bigint và số rất lớn', () => {
+test('bigint and very large numbers', () => {
   assert.equal(toWords(9007199254740993n), 'Chín triệu tỷ không trăm lẻ bảy nghìn tỷ một trăm chín mươi chín tỷ hai trăm năm mươi bốn triệu bảy trăm bốn mươi nghìn chín trăm chín mươi ba');
   assert.equal(toWords('1000000000000000000'), 'Một tỷ tỷ');
   assert.throws(() => toWords('1000000000000000000000'), RangeError);
 });
 
-test('tuỳ chọn', () => {
+test('options', () => {
   assert.equal(toWords(15, { capitalize: false }), 'mười lăm');
   assert.equal(toWords(1234, { unit: 'đồng' }), 'Một nghìn hai trăm ba mươi bốn đồng');
   assert.equal(toWordsCurrency(500000), 'Năm trăm nghìn đồng');
@@ -66,7 +66,7 @@ test('tuỳ chọn', () => {
   assert.equal(toWords(1234, { capitalize: false, fourAsTu: true }), 'một nghìn hai trăm ba mươi tư');
 });
 
-test('input lỗi', () => {
+test('invalid input', () => {
   assert.throws(() => toWords(1.5), TypeError);
   assert.throws(() => toWords('abc'), TypeError);
   assert.throws(() => toWords(''), TypeError);

@@ -1,7 +1,7 @@
 {
   "name": "vietnamese-number-to-words",
   "version": "1.1.0",
-  "description": "Convert number to Vietnamese words — đọc số thành chữ, số tiền bằng chữ: 1234567 -> \"Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy\". Zero-dependency VND amount in words for invoices, ESM+CJS+TypeScript+BigInt, CLI.",
+  "description": "Convert numbers to Vietnamese words (number to words): 1234567 -> \"Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy\". Zero dependencies, BigInt up to 21 digits, ESM + CJS + TypeScript, CLI.",
   "keywords": [
     "vietnamese-number-to-words",
     "vietnamese",
@@ -28,7 +28,6 @@
     "money",
     "invoice",
     "hoa-don",
-    "hợp đồng",
     "hop-dong",
     "documents",
     "bigint",

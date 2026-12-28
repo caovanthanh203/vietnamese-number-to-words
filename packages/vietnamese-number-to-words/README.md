@@ -7,8 +7,8 @@
 [![node](https://img.shields.io/node/v/vietnamese-number-to-words.svg)](https://www.npmjs.com/package/vietnamese-number-to-words)
 [![types](https://img.shields.io/badge/types-TypeScript-blue.svg)](./index.d.ts)
 
-**Convert number to Vietnamese words — đọc số thành chữ, chuyển số tiền bằng chữ tiếng Việt.**
-Zero-dependency, ESM + CommonJS + TypeScript, hỗ trợ `BigInt` tới 21 chữ số, có CLI.
+**Convert number to Vietnamese words.** Zero dependencies, ESM + CommonJS + TypeScript,
+`BigInt` support up to 21 digits, and a CLI.
 
 ```js
 1234567  ->  "Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy"
@@ -19,17 +19,19 @@ Zero-dependency, ESM + CommonJS + TypeScript, hỗ trợ `BigInt` tới 21 chữ
 25000    ->  "Hai mươi lăm nghìn đồng"        // toWordsCurrency(25000)
 ```
 
-Dùng cho **hoá đơn điện tử, hợp đồng, phiếu thu / phiếu chi, chứng từ kế toán, đọc số tiền VND** — đúng quy tắc tiếng Việt: `lẻ`, `mốt`, `lăm`, `tư`, `không trăm`, `nghìn / triệu / tỷ / nghìn tỷ`.
+Built for **e-invoices, contracts, receipts and accounting vouchers, VND amounts written out
+in words** — following the Vietnamese reading rules: `lẻ`, `mốt`, `lăm`, `tư`, `không trăm`,
+`nghìn / triệu / tỷ / nghìn tỷ`.
 
-## Cài đặt (Install)
+## Install
 
 ```bash
 npm install vietnamese-number-to-words
-# hoặc dùng ngay không cần cài:
+# or run it straight away without installing:
 npx vietnamese-number-to-words 1234567
 ```
 
-## Cách dùng (Usage)
+## Usage
 
 ### ESM
 
@@ -65,7 +67,7 @@ toWords(24, opts); // "Hai mươi tư tấn"
 npx vietnamese-number-to-words 1234567
 # Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy
 
-npx docso 25000 --unit          # thêm đơn vị "đồng"
+npx docso 25000 --unit          # append the unit "đồng"
 # Hai mươi lăm nghìn đồng
 
 echo -e "15\n1005\n2000000" | npx docso
@@ -76,81 +78,86 @@ echo -e "15\n1005\n2000000" | npx docso
 
 ## API
 
-| Hàm | Mô tả | Ví dụ |
+| Function | Description | Example |
 | --- | --- | --- |
-| `toWords(input, options?)` | Đọc số nguyên thành chữ | `toWords(1005)` → `"Một nghìn không trăm lẻ năm"` |
-| `toWordsCurrency(input, unit?)` | Đọc số tiền, mặc định `"đồng"` | `toWordsCurrency(25000)` → `"Hai mươi lăm nghìn đồng"` |
-| `default export` | Chính là `toWords` | `import docSo from 'vietnamese-number-to-words'` |
+| `toWords(input, options?)` | Read an integer as words | `toWords(1005)` → `"Một nghìn không trăm lẻ năm"` |
+| `toWordsCurrency(input, unit?)` | Read an amount, unit defaults to `"đồng"` | `toWordsCurrency(25000)` → `"Hai mươi lăm nghìn đồng"` |
+| `default export` | It is `toWords` itself | `import docSo from 'vietnamese-number-to-words'` |
 
-### Tham số `input`
+### `input` argument
 
-| Kiểu | Ghi chú |
+| Type | Note |
 | --- | --- |
-| `number` | tới `Number.MAX_SAFE_INTEGER` (15–16 chữ số) |
-| `bigint` | chính xác tới **21 chữ số** |
+| `number` | up to `Number.MAX_SAFE_INTEGER` (15–16 digits) |
+| `bigint` | exact up to **21 digits** |
 | `string` | `"1234567"`, `"1.234.567"`, `"-5000"` |
 
 ### `ToWordsOptions`
 
-| Option | Kiểu | Mặc định | Ý nghĩa |
+| Option | Type | Default | Meaning |
 | --- | --- | --- | --- |
-| `capitalize` (alias `upperFirst`) | `boolean` | `true` | Viết hoa chữ đầu |
-| `unit` | `string` | – | Thêm đơn vị: `"đồng"`, `"người"`, `"tấn"` |
+| `capitalize` (alias `upperFirst`) | `boolean` | `true` | Upper-case the first letter |
+| `unit` | `string` | – | Append a unit: `"đồng"`, `"người"`, `"tấn"` |
 | `fourAsTu` | `boolean` | `false` | `24` → `"hai mươi tư"` |
 
-Không có dependency nào khác. Bundle nhỏ, `sideEffects: false`, dùng được trong trình duyệt (qua bundler), Node, Deno, Bun, Cloudflare Workers.
+No other dependencies. Small bundle, `sideEffects: false`, works in the browser (through a
+bundler), Node, Deno, Bun and Cloudflare Workers.
 
-## Quy tắc tiếng Việt đã xử lý
+## Vietnamese reading rules handled
 
 - `lẻ / linh`: `1005` → *Một nghìn không trăm lẻ năm*
 - `mốt`: `21` → *Hai mươi mốt* — `lăm`: `15` → *Mười lăm*, `25` → *Hai mươi lăm*
-- `tư` (tuỳ chọn): `24` → *Hai mươi tư*
-- `không trăm` khi bậc dưới không đủ 3 chữ số: `1005000` → *Một triệu không trăm lẻ năm nghìn*
-- Bậc lớn: `nghìn` (10³), `triệu` (10⁶), `tỷ` (10⁹), `nghìn tỷ` (10¹²), `triệu tỷ` (10¹⁵), `tỷ tỷ` (10¹⁸)
-- Số âm: `-5000` → *Âm năm nghìn*
+- `tư` (optional): `24` → *Hai mươi tư*
+- `không trăm` when the lower scale has fewer than 3 digits: `1005000` → *Một triệu không trăm lẻ năm nghìn*
+- Large scales: `nghìn` (10³), `triệu` (10⁶), `tỷ` (10⁹), `nghìn tỷ` (10¹²), `triệu tỷ` (10¹⁵), `tỷ tỷ` (10¹⁸)
+- Negative numbers: `-5000` → *Âm năm nghìn*
 
-## So sánh với package khác
+## Comparison with other packages
 
-| | **vietnamese-number-to-words** | read-vietnamese-number | to-words (đa ngôn ngữ) |
+| | **vietnamese-number-to-words** | read-vietnamese-number | to-words (multi-language) |
 | --- | --- | --- | --- |
-| Cài đặt | zero dependency | cần bundler/TS | kéo theo nhiều dependency |
+| Install | zero dependency | needs bundler/TS | pulls in many dependencies |
 | ESM + CJS + `.d.ts` | ✅ | ESM | ✅ |
-| `BigInt` tới 21 chữ số | ✅ | hạn chế | ✅ |
-| Bậc `nghìn tỷ` / `triệu tỷ` | ✅ | ❌ | ❌ |
+| `BigInt` up to 21 digits | ✅ | limited | ✅ |
+| `nghìn tỷ` / `triệu tỷ` scales | ✅ | ❌ | ❌ |
 | CLI `npx docso` | ✅ | ❌ | ❌ |
-| Tiếng Việt `mốt / lăm / lẻ / tư` | ✅ | ✅ | một phần |
-| Kích thước | ~6 KB | ~10 KB | lớn hơn nhiều |
+| Vietnamese `mốt / lăm / lẻ / tư` | ✅ | ✅ | partial |
+| Size | ~6 KB | ~10 KB | much larger |
 
 ## FAQ
 
-**Làm sao chuyển số tiền thành chữ tiếng Việt (đọc số tiền VND)?**
-`toWordsCurrency(25000)` → *Hai mươi lăm nghìn đồng*. Cần dòng "Số tiền bằng chữ" in hoa, có "chẵn" cho hoá đơn: dùng [`vnd-in-words`](https://www.npmjs.com/package/vnd-in-words).
+**How do I write a VND amount out in words?**
+`toWordsCurrency(25000)` → *Hai mươi lăm nghìn đồng*. If you need an UPPER-CASE
+"amount in words" line with "chẵn" for invoices, use
+[`vnd-in-words`](https://www.npmjs.com/package/vnd-in-words).
 
-**Đọc số thành chữ không dấu / gõ nhanh tiếng Việt?**
-Package bí danh [`so-thanh-chu`](https://www.npmjs.com/package/so-thanh-chu): `docSo(1234567)`, `docTien(25000)`.
+**Short, accent-free API (`docSo`, `docTien`)?**
+Use the alias package [`so-thanh-chu`](https://www.npmjs.com/package/so-thanh-chu):
+`docSo(1234567)`, `docTien(25000)`.
 
-**Muốn ngược lại: chữ thành số ("Một triệu..." → 1234567)?**
-Dùng [`vietnamese-words-to-number`](https://www.npmjs.com/package/vietnamese-words-to-number).
+**I need the opposite direction: words to number ("Một triệu..." → 1234567)?**
+Use [`vietnamese-words-to-number`](https://www.npmjs.com/package/vietnamese-words-to-number).
 
-**Đọc ngày tháng năm bằng chữ ("Ngày mười lăm tháng ba năm hai nghìn không trăm hai mươi lăm")?**
-Dùng [`vietnamese-date-words`](https://www.npmjs.com/package/vietnamese-date-words).
+**How about dates in words ("Ngày mười lăm tháng ba năm hai nghìn không trăm hai mươi lăm")?**
+Use [`vietnamese-date-words`](https://www.npmjs.com/package/vietnamese-date-words).
 
-**Có chạy được trong trình duyệt / React Native không?**
-Có — thuần JavaScript, không dùng Node API. Với React Native/Metro, dùng bản CJS: `require('vietnamese-number-to-words')`.
+**Does it run in the browser / React Native?**
+Yes — plain JavaScript, no Node APIs. For React Native/Metro use the CJS build:
+`require('vietnamese-number-to-words')`.
 
-**Số lớn nhất?** 21 chữ số (tới `tỷ tỷ`) với `BigInt` hoặc chuỗi số.
+**Largest number supported?** 21 digits (up to `tỷ tỷ`) with `BigInt` or a numeric string.
 
-## Hệ sinh thái
+## Ecosystem
 
-| Package | Mô tả |
+| Package | Description |
 | --- | --- |
-| `vietnamese-number-to-words` | **package này** — số → chữ |
-| [`so-thanh-chu`](https://www.npmjs.com/package/so-thanh-chu) | API tiếng Việt ngắn gọn `docSo()` / `docTien()` + CLI |
-| [`vnd-in-words`](https://www.npmjs.com/package/vnd-in-words) | Số tiền cho hoá đơn/hợp đồng: IN HOA, "đồng chẵn", xu, số âm, `formatVnd()` |
-| [`vietnamese-words-to-number`](https://www.npmjs.com/package/vietnamese-words-to-number) | Chữ → số (parser ngược) |
-| [`vietnamese-date-words`](https://www.npmjs.com/package/vietnamese-date-words) | Ngày tháng năm bằng chữ + thứ trong tuần |
+| `vietnamese-number-to-words` | **this package** — number → words |
+| [`so-thanh-chu`](https://www.npmjs.com/package/so-thanh-chu) | Short Vietnamese API `docSo()` / `docTien()` + CLI |
+| [`vnd-in-words`](https://www.npmjs.com/package/vnd-in-words) | Amounts for invoices/contracts: UPPER CASE, "đồng chẵn", cents, negatives, `formatVnd()` |
+| [`vietnamese-words-to-number`](https://www.npmjs.com/package/vietnamese-words-to-number) | Words → number (reverse parser) |
+| [`vietnamese-date-words`](https://www.npmjs.com/package/vietnamese-date-words) | Dates in words + weekday names |
 
-- Mã nguồn (monorepo): [github.com/caovanthanh203/vietnamese-number-to-words](https://github.com/caovanthanh203/vietnamese-number-to-words/tree/main/packages/vietnamese-number-to-words) — báo lỗi/đề xuất tại [Issues](https://github.com/caovanthanh203/vietnamese-number-to-words/issues)
+- Source (monorepo): [github.com/caovanthanh203/vietnamese-number-to-words](https://github.com/caovanthanh203/vietnamese-number-to-words/tree/main/packages/vietnamese-number-to-words) — report bugs or ideas in [Issues](https://github.com/caovanthanh203/vietnamese-number-to-words/issues)
 
 ## License
 

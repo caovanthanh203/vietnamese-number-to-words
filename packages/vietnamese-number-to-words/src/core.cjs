@@ -1,31 +1,32 @@
 'use strict';
 
 /**
- * vietnamese-number-to-words — đọc số nguyên thành chữ tiếng Việt.
- * Zero dependency, 1 file, không cần build. Chỉ sửa khi quy tắc tiếng Việt đổi.
+ * vietnamese-number-to-words — read an integer out loud as Vietnamese words.
+ * Zero dependencies, single file, no build step. Only change it when the
+ * Vietnamese reading rules change.
  */
 
 const DIGITS = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
 
-// Bậc theo nhóm 3 chữ số: 10^0, 10^3, 10^6, ...
+// Scales for groups of three digits: 10^0, 10^3, 10^6, ...
 const SCALES = ['', 'nghìn', 'triệu', 'tỷ', 'nghìn tỷ', 'triệu tỷ', 'tỷ tỷ'];
 
-const MAX_DIGITS = 21; // 10^21 - 1 (đủ cho mọi số thực tế: tiền, dân số, nợ công)
+const MAX_DIGITS = 21; // 10^21 - 1 (enough for any real-world number: money, population, debt)
 
-/** Chuẩn hoá input thành chuỗi chữ số (chấp nhận dấu phân cách . , _ và khoảng trắng). */
+/** Normalise the input into a digit string (accepts . , _ and space separators). */
 function normalize(input) {
   if (typeof input === 'bigint') return input.toString();
   if (typeof input === 'number') {
-    if (!Number.isFinite(input)) throw new TypeError('Số không hợp lệ (NaN/Infinity)');
+    if (!Number.isFinite(input)) throw new TypeError('Invalid number (NaN/Infinity)');
     if (!Number.isInteger(input)) {
-      throw new TypeError('Chỉ nhận số nguyên. Hãy làm tròn trước khi đọc (vd Math.round(x)).');
+      throw new TypeError('Integer values only. Round the number before reading it (e.g. Math.round(x)).');
     }
     return BigInt(input).toString();
   }
-  if (typeof input !== 'string') throw new TypeError('Input phải là number, bigint hoặc string');
+  if (typeof input !== 'string') throw new TypeError('Input must be a number, bigint or string');
 
   let s = input.trim().replace(/[\s_]/g, '');
-  if (!s) throw new TypeError('Chuỗi rỗng');
+  if (!s) throw new TypeError('Empty string');
 
   let negative = false;
   if (s.startsWith('-')) {
@@ -35,19 +36,19 @@ function normalize(input) {
     s = s.slice(1);
   }
 
-  // 1.234.567 hoặc 1,234,567 -> bỏ dấu phân cách (chỉ khi đúng nhóm 3 số)
+  // 1.234.567 or 1,234,567 -> drop the separators (only when grouped by three digits)
   if (/^\d{1,3}([.,]\d{3})+$/.test(s)) s = s.replace(/[.,]/g, '');
   else if (/^\d+[.,]\d+$/.test(s)) {
-    throw new TypeError('Chỉ nhận số nguyên, không nhận phần thập phân: ' + input);
+    throw new TypeError('Integer values only, decimals are not supported: ' + input);
   }
 
-  if (!/^\d+$/.test(s)) throw new TypeError('Không phải số nguyên hợp lệ: ' + input);
+  if (!/^\d+$/.test(s)) throw new TypeError('Not a valid integer: ' + input);
   s = s.replace(/^0+(?=\d)/, '');
-  if (s.length > MAX_DIGITS) throw new RangeError('Số quá lớn (tối đa ' + MAX_DIGITS + ' chữ số)');
+  if (s.length > MAX_DIGITS) throw new RangeError('Number too large (max ' + MAX_DIGITS + ' digits)');
   return (negative ? '-' : '') + s;
 }
 
-/** Đọc 1 nhóm 3 chữ số. forceHundred: nhóm đứng sau nhóm khác -> đọc "không trăm" nếu cần. */
+/** Read one group of three digits. forceHundred: a group after another one must say "không trăm" when needed. */
 function readGroup(n, forceHundred, fourAsTu) {
   const out = [];
   const h = Math.floor(n / 100);
@@ -67,20 +68,20 @@ function readGroup(n, forceHundred, fourAsTu) {
   if (u > 0) {
     if (u === 1 && t > 1) out.push('mốt'); // 21 -> hai mươi mốt
     else if (u === 5 && t > 0) out.push('lăm'); // 15, 25 -> ... lăm
-    else if (u === 4 && t > 1 && fourAsTu) out.push('tư'); // 24 -> hai mươi tư (tuỳ chọn)
+    else if (u === 4 && t > 1 && fourAsTu) out.push('tư'); // 24 -> hai mươi tư (optional)
     else out.push(DIGITS[u]);
   }
   return out;
 }
 
-/** Đọc chuỗi chữ số đã chuẩn hoá. */
+/** Read an already normalised digit string. */
 function readNormalized(digits, fourAsTu) {
-  // Tách thành các nhóm 3 chữ số từ phải sang trái
+  // Split into groups of three digits, from right to left
   const groups = [];
   for (let end = digits.length; end > 0; end -= 3) {
     groups.unshift(Number(digits.slice(Math.max(0, end - 3), end)));
   }
-  if (groups.length > SCALES.length) throw new RangeError('Số quá lớn');
+  if (groups.length > SCALES.length) throw new RangeError('Number too large');
 
   const words = [];
   let started = false;
@@ -97,10 +98,10 @@ function readNormalized(digits, fourAsTu) {
 }
 
 /**
- * Đọc số nguyên thành chữ tiếng Việt.
+ * Read an integer as Vietnamese words.
  * @param {number|bigint|string} input
  * @param {{capitalize?: boolean, unit?: string, upperFirst?: boolean, fourAsTu?: boolean}} [options]
- *   capitalize (mặc định true): viết hoa chữ đầu. unit: thêm đơn vị ("đồng", "người", ...).
+ *   capitalize (default true): upper-case the first letter. unit: append a unit ("đồng", "người", ...).
  * @returns {string}
  */
 function toWords(input, options) {
@@ -115,14 +116,14 @@ function toWords(input, options) {
 
   if (typeof opt.unit === 'string' && opt.unit.trim()) {
     const unit = opt.unit.trim();
-    // "1 đồng" cho số tròn đơn vị thì vẫn đọc đủ chữ: một đồng
+    // Even a value of exactly one keeps the full wording: "một đồng"
     words = words + ' ' + unit;
   }
 
   return capitalize ? words.charAt(0).toUpperCase() + words.slice(1) : words;
 }
 
-/** Đọc số tiền VND: toWords(1234, {unit:'đồng'}). */
+/** Read a VND amount: toWords(1234, {unit:'đồng'}). */
 function toWordsCurrency(input, unit) {
   return toWords(input, { unit: unit === undefined ? 'đồng' : unit });
 }

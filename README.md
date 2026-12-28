@@ -7,22 +7,23 @@
 
 **Repo:** <https://github.com/caovanthanh203/vietnamese-number-to-words> ·
 **Landing page:** <https://caovanthanh203.github.io/vietnamese-number-to-words/> ·
-**npm:** 5 package dưới cùng tài khoản <https://www.npmjs.com/~caovanthanh203> ·
+**npm:** 5 packages under <https://www.npmjs.com/~caovanthanh203> ·
 **Issues:** <https://github.com/caovanthanh203/vietnamese-number-to-words/issues>
 
-Hệ sinh thái package JS/TS tiếng Việt, mỗi package là **một node độc lập** trên npm,
-cài riêng hoặc dùng kèm nhau. Tất cả: **zero-dependency, ESM + CJS + TypeScript, MIT**.
+A family of JS/TS packages for Vietnamese number and date text. Each package is an
+**independent node** on npm: install one, or combine several. All of them are
+**zero-dependency, ESM + CJS + TypeScript, MIT**.
 
-| Node (package npm) | Việc | Cài |
+| Node (npm package) | What it does | Install |
 | --- | --- | --- |
-| [`vietnamese-number-to-words`](packages/vietnamese-number-to-words) | số → chữ (engine gốc, 21 chữ số, CLI `docso`) | `npm i vietnamese-number-to-words` |
-| [`so-thanh-chu`](packages/so-thanh-chu) | bí danh tiếng Việt `docSo()` / `docTien()` + CLI `sothanhchu` | `npm i so-thanh-chu` |
-| [`vnd-in-words`](packages/vnd-in-words) | số tiền cho hoá đơn/hợp đồng: IN HOA, "đồng chẵn", xu, số âm, `formatVnd()` | `npm i vnd-in-words` |
-| [`vietnamese-words-to-number`](packages/vietnamese-words-to-number) | chữ → số (parser ngược, chịu được chữ không dấu) | `npm i vietnamese-words-to-number` |
-| [`vietnamese-date-words`](packages/vietnamese-date-words) | ngày tháng năm bằng chữ + thứ trong tuần | `npm i vietnamese-date-words` |
+| [`vietnamese-number-to-words`](packages/vietnamese-number-to-words) | number → words (base engine, 21 digits, `docso` CLI) | `npm i vietnamese-number-to-words` |
+| [`so-thanh-chu`](packages/so-thanh-chu) | Vietnamese alias API `docSo()` / `docTien()` + `sothanhchu` CLI | `npm i so-thanh-chu` |
+| [`vnd-in-words`](packages/vnd-in-words) | amounts for invoices/contracts: UPPER CASE, "đồng chẵn", cents, negatives, `formatVnd()` | `npm i vnd-in-words` |
+| [`vietnamese-words-to-number`](packages/vietnamese-words-to-number) | words → number (reverse parser, tolerates accent-free text) | `npm i vietnamese-words-to-number` |
+| [`vietnamese-date-words`](packages/vietnamese-date-words) | dates in words + weekday names | `npm i vietnamese-date-words` |
 
 ```js
-// Toàn bộ hệ sinh thái trong 1 ví dụ
+// The whole family in one example
 import { dateToWords } from 'vietnamese-date-words';
 import { vndInWordsUpper } from 'vnd-in-words';
 
@@ -30,77 +31,79 @@ dateToWords('2025-03-15');  // Ngày mười lăm tháng ba năm hai nghìn khô
 vndInWordsUpper(2500000);   // HAI TRIỆU NĂM TRĂM NGHÌN ĐỒNG CHẴN
 ```
 
-## Cấu trúc
+## Layout
 
 ```
 packages/
-  vietnamese-number-to-words/   # node gốc: số → chữ (không phụ thuộc gì)
-  so-thanh-chu/                 # phụ thuộc node gốc: alias tiếng Việt + CLI
-  vnd-in-words/                 # độc lập (engine tự chứa): hoá đơn / hợp đồng
-  vietnamese-words-to-number/   # độc lập: chữ → số
-  vietnamese-date-words/        # phụ thuộc node gốc: ngày tháng bằng chữ
+  vietnamese-number-to-words/   # base node: number → words (no dependencies)
+  so-thanh-chu/                 # depends on the base node: Vietnamese alias + CLI
+  vnd-in-words/                 # standalone (self-contained engine): invoices/contracts
+  vietnamese-words-to-number/   # standalone: words → number
+  vietnamese-date-words/        # depends on the base node: dates in words
 scripts/
-  publish.sh        # publish các package có version mới (theo thứ tự phụ thuộc)
-  pack-all.mjs      # npm pack tất cả để soát kích thước/file trước khi publish
-  seo-audit.mjs     # chấm điểm SEO từng package + (--npm) hạng npm search & downloads
-docs/               # landing page tĩnh (SEO Google) + sitemap/robots
+  publish.sh        # publish every package with a new version (dependency order)
+  pack-all.mjs      # npm pack everything to review size/files before publishing
+  seo-audit.mjs     # score npm SEO per package + (--npm) npm search rank & downloads
+docs/               # static landing page (Google SEO) + sitemap/robots
 ```
 
-## Lệnh
+## Commands
 
 ```bash
-npm install            # link các workspace (node_modules/<package> -> packages/<package>)
-npm test               # chạy test toàn bộ package (node --test)
-npm run seo            # chấm điểm SEO nội bộ
-node scripts/seo-audit.mjs --npm   # kèm xếp hạng npm search + downloads thật
-npm run pack:all       # đóng gói thử ra dist/
-npm run publish:dry    # publish thử (không gửi lên npm)
-npm run publish:all    # publish thật (cần token /data/secrets/npm/token.txt)
+npm install            # link the workspaces (node_modules/<package> -> packages/<package>)
+npm test               # run every package's tests (node --test)
+npm run seo            # internal SEO score
+node scripts/seo-audit.mjs --npm   # plus real npm search rank + downloads
+npm run pack:all       # dry pack into dist/
+npm run publish:dry    # dry-run publish (nothing is sent to npm)
+npm run publish:all    # real publish (needs the token in /data/secrets/npm/token.txt)
 ```
 
-## Thêm node mới (mở rộng ecosystem)
+## Adding a new node (growing the ecosystem)
 
-1. `mkdir -p packages/<ten-package>/{src,test}` rồi tạo `package.json` noi theo các package sẵn có:
-   `type: module`, `main: ./src/core.cjs`, `module: ./src/index.mjs`, `types: ./index.d.ts`,
-   `exports` có cả `import` + `require` + `types`, `files`, `sideEffects: false`,
-   `publishConfig.access = public`.
-2. Viết engine trong `src/core.cjs` (CJS thuần, không dependency), wrapper `src/index.mjs` (ESM re-export),
-   `index.d.ts`, `test/*.test.mjs` dùng `node:test`.
-3. Thêm README theo khuôn SEO: H1 = tên package, badge, 1 câu mô tả từ khoá, install, code mẫu,
-   bảng API, FAQ (câu hỏi đúng kiểu người ta search), bảng "Hệ sinh thái" cross-link các node khác.
-4. Thêm vào mảng `ORDER` trong `scripts/publish.sh` (đúng thứ tự phụ thuộc) và `TARGET_QUERIES`
-   trong `scripts/seo-audit.mjs`.
+1. `mkdir -p packages/<package-name>/{src,test}` and create a `package.json` following the
+   existing packages: `type: module`, `main: ./src/core.cjs`, `module: ./src/index.mjs`,
+   `types: ./index.d.ts`, `exports` with `import` + `require` + `types`, `files`,
+   `sideEffects: false`, `publishConfig.access = public`.
+2. Write the engine in `src/core.cjs` (plain CJS, no dependencies), an ESM re-export wrapper in
+   `src/index.mjs`, `index.d.ts`, and `test/*.test.mjs` using `node:test`.
+3. Add a README following the SEO template: H1 = package name, badges, one keyword-rich
+   sentence, install, code samples, API table, FAQ (the questions people actually search for),
+   and an "Ecosystem" table cross-linking the other nodes.
+4. Add the package to the `ORDER` array in `scripts/publish.sh` (dependency order) and to
+   `TARGET_QUERIES` in `scripts/seo-audit.mjs`.
 5. `npm test` → `npm run seo` → `npm run pack:all` → `npm run publish:all`.
 
-## SEO: làm sao để package "lên" trên npm
+## SEO: how to make the packages rank on npm
 
-Đã làm trong 1.1.0 (đo bằng `scripts/seo-audit.mjs`) và việc còn lại:
+Done in 1.1.0 (measured by `scripts/seo-audit.mjs`), plus what is left to do:
 
-**Đã tối ưu**
-- `description` mở đầu bằng truy vấn đúng: *convert number to Vietnamese words / đọc số thành chữ / số tiền bằng chữ*
-  (npm search xếp hạng chủ yếu theo **tên + description**, keyword chỉ phụ).
-- `keywords` phủ cả cụm **có dấu, không dấu, có khoảng trắng, viết liền, tiếng Anh và tiếng Việt**
-  (`so thanh chu`, `so-thanh-chu`, `doc so thanh chu`, `amount in words`, `vnd`, `hoa-don`…).
-- README: badge (version/downloads/license/node/types), bảng API + options, bảng **so sánh với package khác**
-  (`read-vietnamese-number`, `to-words`), FAQ, danh sách quy tắc tiếng Việt, cross-link toàn hệ sinh thái.
-- Package metadata: `types`, `exports` (import+require+types), `sideEffects:false`, `files`,
-  `engines`, `author` (object), `homepage`, `license`, test đầy đủ, CHANGELOG.
-- **Chiến lược node**: mỗi truy vấn lớn một package (`so-thanh-chu`, `vnd-in-words`,
-  `vietnamese-words-to-number`, `vietnamese-date-words`) → tăng "diện tích" xuất hiện trên npm search,
-  các node cross-link nhau (tín hiệu liên quan + traffic chéo).
+**Already optimised**
+- `description` opens with the exact query: *convert number to Vietnamese words / number to
+  words / amount in words* (npm search ranks mostly on **name + description**; keywords only help).
+- `keywords` cover accented, accent-free, spaced, hyphenated, English and Vietnamese forms
+  (`so thanh chu`, `so-thanh-chu`, `doc so thanh chu`, `amount in words`, `vnd`, `hoa-don`, …).
+- README: badges (version/downloads/license/node/types), API + options tables, a **comparison
+  table** against other packages (`read-vietnamese-number`, `to-words`), FAQ, the list of
+  Vietnamese reading rules, and cross-links across the whole ecosystem.
+- Package metadata: `types`, `exports` (import+require+types), `sideEffects: false`, `files`,
+  `engines`, `author` (object), `homepage`, `license`, full tests, CHANGELOG.
+- **Node strategy**: one package per big query (`so-thanh-chu`, `vnd-in-words`,
+  `vietnamese-words-to-number`, `vietnamese-date-words`) → more surface area in npm search, and
+  the nodes cross-link each other (relevance signal + cross traffic).
 
-**Việc còn lại để lên nhanh hơn (cần người dùng làm)**
-- ~~Tạo **GitHub repo**, điền `repository`/`bugs`/`homepage` cho từng package~~ ✅ đã làm
-  (repo <https://github.com/caovanthanh203/vietnamese-number-to-words>, mọi package đều trỏ về đây).
-- **Bật GitHub Pages cho `docs/`** (Settings → Pages → Branch `main` / folder `/docs`) →
-  landing page sống tại <https://caovanthanh203.github.io/vietnamese-number-to-words/>,
-  rồi submit `docs/sitemap.xml` lên Google Search Console.
-- Viết 1 bài blog hướng dẫn ("đọc số tiền thành chữ trong JS") trỏ về package;
-  trả lời câu hỏi trên Stack Overflow / Viblo / Facebook group JS Việt Nam kèm link.
-- Ra bản mới đều đặn (npm search có tính "maintenance"): bug fix nhỏ + CHANGELOG.
-- **Downloads** là yếu tố xếp hạng lớn nhất mà npm không cho phép "mua": cách hiệu quả là
-  `npx docso`/`npx sothanhchu` trong bài viết, và cross-link từ các node trong hệ sinh thái
-  (package `so-thanh-chu` kéo theo `vietnamese-number-to-words` và ngược lại).
+**Left to do for faster growth (needs the maintainer)**
+- ~~Create the **GitHub repo** and fill in `repository`/`bugs`/`homepage` for every package~~ ✅ done
+  (repo <https://github.com/caovanthanh203/vietnamese-number-to-words>, every package points there).
+- **Turn on GitHub Pages for `docs/`** (Settings → Pages → Branch `main` / folder `/docs`) → the
+  landing page goes live at <https://caovanthanh203.github.io/vietnamese-number-to-words/>, then
+  submit `docs/sitemap.xml` to Google Search Console.
+- Write one tutorial post ("reading money amounts out loud in JS") pointing at the package, and
+  answer questions on Stack Overflow / Dev.to / JS communities with a link.
+- Ship releases regularly (npm search rewards "maintenance"): small bug fixes + CHANGELOG.
+- **Downloads** are the biggest ranking factor npm will not let you buy: the effective levers
+  are `npx docso` / `npx sothanhchu` in articles, and cross-links between the nodes
+  (`so-thanh-chu` pulls in `vietnamese-number-to-words` and vice versa).
 
 ## License
 

@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# Publish các package trong monorepo (theo thứ tự phụ thuộc: core trước).
+# Publish the monorepo packages (in dependency order: core first).
 #
-# Dùng:
-#   scripts/publish.sh                 # publish tất cả package có version mới
-#   scripts/publish.sh --dry-run       # chỉ xem (npm pack --dry-run)
-#   scripts/publish.sh --otp=123456    # kèm OTP 2FA
-#   scripts/publish.sh so-thanh-chu    # chỉ publish 1 package
+# Usage:
+#   scripts/publish.sh                 # publish every package with a new version
+#   scripts/publish.sh --dry-run       # preview only (npm publish --dry-run)
+#   scripts/publish.sh --otp=123456    # include the 2FA OTP
+#   scripts/publish.sh so-thanh-chu    # publish a single package
 #
-# Token đọc từ /data/secrets/npm/token.txt (không in ra). Bỏ qua package đã có version trên npm.
+# The token is read from /data/secrets/npm/token.txt (never printed). Packages whose version
+# already exists on npm are skipped.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -18,7 +19,7 @@ for arg in "$@"; do
   case "$arg" in
     --dry-run) DRY=1 ;;
     --otp=*) OTP="${arg#--otp=}" ;;
-    -*) echo "Tham số lạ: $arg" >&2; exit 2 ;;
+    -*) echo "Unknown argument: $arg" >&2; exit 2 ;;
     *) ONLY+=("$arg") ;;
   esac
 done
@@ -29,13 +30,13 @@ trap 'rm -f .npmrc' EXIT
 
 ORDER=(vietnamese-number-to-words so-thanh-chu vnd-in-words vietnamese-words-to-number vietnamese-date-words)
 
-echo "== Chạy test toàn monorepo =="
+echo "== Running the monorepo test suite =="
 npm test >/dev/null
 echo "ok"
 
 for name in "${ORDER[@]}"; do
   dir="packages/$name"
-  [ -f "$dir/package.json" ] || { echo "!! thiếu $dir"; exit 1; }
+  [ -f "$dir/package.json" ] || { echo "!! missing $dir"; exit 1; }
 
   if [ ${#ONLY[@]} -gt 0 ]; then
     match=0
@@ -47,7 +48,7 @@ for name in "${ORDER[@]}"; do
   published="$(npm view "$name@$version" version 2>/dev/null || true)"
 
   if [ "$published" = "$version" ]; then
-    echo "== $name@$version đã có trên npm — bỏ qua"
+    echo "== $name@$version already on npm — skipped"
     continue
   fi
 
@@ -62,4 +63,4 @@ for name in "${ORDER[@]}"; do
   )
 done
 
-echo "== Xong. Kiểm tra: node scripts/seo-audit.mjs --npm"
+echo "== Done. Verify with: node scripts/seo-audit.mjs --npm"

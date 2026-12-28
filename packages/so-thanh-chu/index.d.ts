@@ -1,16 +1,16 @@
 export interface DocSoOptions {
-  /** Viết hoa chữ cái đầu (mặc định true). */
+  /** Upper-case the first letter (default true). */
   capitalize?: boolean;
-  /** Thêm đơn vị sau cùng, vd "đồng", "người". */
+  /** Append a unit at the end, e.g. "đồng", "người". */
   unit?: string;
-  /** Đọc 24 thành "hai mươi tư" thay vì "hai mươi bốn". */
+  /** Read 24 as "hai mươi tư" instead of "hai mươi bốn". */
   fourAsTu?: boolean;
 }
 
-/** Đọc số thành chữ tiếng Việt: docSo(1234567) -> "Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy". */
+/** Read a number as Vietnamese words: docSo(1234567) -> "Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy". */
 export declare function docSo(input: number | bigint | string, options?: DocSoOptions): string;
 
-/** Đọc số tiền: docTien(1000) -> "Một nghìn đồng". */
+/** Read an amount of money: docTien(1000) -> "Một nghìn đồng". */
 export declare function docTien(input: number | bigint | string, unit?: string): string;
 
 export declare const toWords: typeof docSo;

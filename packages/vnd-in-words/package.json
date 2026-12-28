@@ -1,7 +1,7 @@
 {
   "name": "vnd-in-words",
   "version": "1.0.0",
-  "description": "Đọc số tiền VND bằng chữ cho hoá đơn, hợp đồng, phiếu thu/chi: 2000000 -> \"Hai triệu đồng chẵn\", \"HAI TRIỆU ĐỒNG CHẴN\", hỗ trợ phần lẻ (xu), số âm (Âm/Nợ), làm tròn, formatVnd(). Zero-dependency, ESM+CJS+TypeScript.",
+  "description": "Write VND amounts in words for invoices and contracts: UPPER CASE \"amount in words\" line, \"đồng chẵn\", cents, negative amounts and formatVnd(). Zero dependencies, ESM + CJS + TypeScript.",
   "keywords": [
     "vnd",
     "vnd-in-words",

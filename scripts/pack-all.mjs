@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * pack-all.mjs — đóng gói thử toàn bộ package (npm pack) vào dist/, in kích thước + file,
- * để soát trước khi publish (không gọi mạng, không cần token).
+ * pack-all.mjs — dry pack every package (npm pack) into dist/ and print size + file count,
+ * so the result can be reviewed before publishing (no network, no token needed).
  */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, statSync, readdirSync } from 'node:fs';
@@ -23,7 +23,7 @@ for (const p of pkgs) {
   try {
     out = execFileSync('npm', ['pack', '--pack-destination', dist, '--json'], { cwd: dir, encoding: 'utf8' });
   } catch (e) {
-    console.error('pack lỗi:', p, e.stderr || e.message);
+    console.error('pack failed:', p, e.stderr || e.message);
     process.exit(1);
   }
   const info = JSON.parse(out)[0];
@@ -40,7 +40,7 @@ for (const p of pkgs) {
 }
 
 rows.sort((a, b) => a.name.localeCompare(b.name));
-console.log('| Package | Version | Files | Nén (KB) | Mở (KB) | Tarball |');
+console.log('| Package | Version | Files | Packed (KB) | Unpacked (KB) | Tarball |');
 console.log('| --- | --- | --- | --- | --- | --- |');
 for (const r of rows) console.log(`| ${r.name} | ${r.version} | ${r.files} | ${r.sizeKB} | ${r.unpackedKB} | ${r.file} |`);
-console.log(`\nTổng: ${rows.length} package, ${(total / 1024).toFixed(1)} KB nén → ${dist}`);
+console.log(`\nTotal: ${rows.length} packages, ${(total / 1024).toFixed(1)} KB packed → ${dist}`);

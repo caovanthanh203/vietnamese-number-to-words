@@ -1,9 +1,10 @@
 'use strict';
 
 /**
- * vietnamese-words-to-number — đọc CHỮ tiếng Việt thành SỐ (ngược của vietnamese-number-to-words).
+ * vietnamese-words-to-number — read Vietnamese WORDS back into a NUMBER
+ * (the reverse of vietnamese-number-to-words).
  * "Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy" -> 1234567
- * Chấp nhận chữ có dấu hoặc không dấu, "âm", "rưỡi", "phẩy".
+ * Accepts accented or accent-free text, plus "âm", "rưỡi" and "phẩy".
  */
 
 const DIGIT_WORDS = {
@@ -19,7 +20,7 @@ const DIGIT_WORDS = {
   chin: 9,
 };
 
-// bậc theo nhóm 3 chữ số
+// scale exponents for groups of three digits
 const SCALE_EXP = {
   nghin: 1, // nghìn = 10^3
   trieu: 2, // triệu = 10^6
@@ -27,19 +28,19 @@ const SCALE_EXP = {
   ti: 3,
 };
 
-// Từ không mang giá trị số (đơn vị tiền, từ nối) — bỏ qua khi đọc
+// Words that carry no numeric value (currency units, filler words) — skipped while parsing
 const IGNORED = new Set([
   'dong', 'vnd', 'chan', 'xu', 'hao', 'va', 'bang', 'so', 'tien', 'la', 'co', 'do', 'tren',
 ]);
 
-/** Bỏ dấu tiếng Việt, lower, đ -> d, NFD. */
+/** Strip Vietnamese diacritics: lower-case, đ -> d, then NFD decomposition. */
 function stripDiacritics(str) {
   let s = String(str).toLowerCase().replace(/đ/g, 'd');
   s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   return s;
 }
 
-/** Tách câu thành token chữ (bỏ dấu câu, ký hiệu). */
+/** Split the sentence into word tokens (punctuation and symbols removed). */
 function tokenize(input) {
   const s = stripDiacritics(input)
     .replace(/[^a-z0-9]+/g, ' ')
@@ -53,13 +54,13 @@ function pow10n(exp) {
 }
 
 /**
- * Đọc dãy token thành số nguyên (BigInt).
- * @param {string[]} tokens token đã bỏ dấu
+ * Read a token sequence as an integer (BigInt).
+ * @param {string[]} tokens accent-free tokens
  */
 function parseIntegerTokens(tokens) {
   let total = 0n;
-  let acc = 0;    // giá trị < 1000 đang gom
-  let cur = null; // chữ số vừa đọc, chưa cộng vào acc (để hiểu "hai mươi", "ba trăm")
+  let acc = 0;    // current sub-1000 value being accumulated
+  let cur = null; // last digit read, not added to acc yet (so "hai mươi" / "ba trăm" work)
 
   const pushCur = () => {
     if (cur !== null) { acc += cur; cur = null; }
@@ -103,7 +104,7 @@ function parseIntegerTokens(tokens) {
 
     if (IGNORED.has(t)) continue;
 
-    throw new TypeError('Không hiểu từ "' + t + '" trong chuỗi chữ số');
+    throw new TypeError('Unknown word "' + t + '" in the number words');
   }
 
   pushCur();
@@ -112,19 +113,19 @@ function parseIntegerTokens(tokens) {
 }
 
 /**
- * Đọc chữ tiếng Việt thành số.
- * @param {string} input vd "Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy"
+ * Read Vietnamese words as a number.
+ * @param {string} input e.g. "Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy"
  * @param {{bigint?: boolean, strict?: boolean}} [options]
- *   bigint: true -> luôn trả BigInt. strict: false -> bỏ qua từ lạ thay vì ném lỗi.
+ *   bigint: true -> always return a BigInt. strict: false -> skip unknown words instead of throwing.
  * @returns {number|bigint}
  */
 function wordsToNumber(input, options) {
   const opt = options || {};
   if (typeof input === 'number') return input;
-  if (typeof input !== 'string') throw new TypeError('Input phải là chuỗi chữ tiếng Việt');
+  if (typeof input !== 'string') throw new TypeError('Input must be a string of Vietnamese words');
 
   let tokens = tokenize(input).filter((t) => (IGNORED.has(t) ? false : true));
-  if (!tokens.length) throw new TypeError('Chuỗi rỗng');
+  if (!tokens.length) throw new TypeError('Empty string');
 
   let negative = false;
   if (tokens[0] === 'am' || tokens[0] === 'tru') {
@@ -132,7 +133,7 @@ function wordsToNumber(input, options) {
     tokens = tokens.slice(1);
   }
 
-  // "rưỡi" = +0,5
+  // "rưỡi" = +0.5
   let half = false;
   const ruoiIdx = tokens.indexOf('ruoi');
   if (ruoiIdx !== -1) {
@@ -140,14 +141,14 @@ function wordsToNumber(input, options) {
     tokens.splice(ruoiIdx, 1);
   }
 
-  // "phẩy" -> phần thập phân đọc từng chữ số
+  // "phẩy" -> decimal part, read digit by digit
   let fracText = '';
   const phayIdx = tokens.indexOf('phay');
   if (phayIdx !== -1) {
     const fracTokens = tokens.slice(phayIdx + 1);
     tokens = tokens.slice(0, phayIdx);
     for (const ft of fracTokens) {
-      if (!(ft in DIGIT_WORDS)) throw new TypeError('Phần thập phân không hợp lệ: "' + ft + '"');
+      if (!(ft in DIGIT_WORDS)) throw new TypeError('Invalid decimal part: "' + ft + '"');
       fracText += String(DIGIT_WORDS[ft]);
     }
   }
@@ -166,7 +167,7 @@ function wordsToNumber(input, options) {
     }
   }
 
-  // Ghép kết quả
+  // Assemble the result
   if (half || fracText) {
     let n = Number(intValue);
     if (half) n += 0.5;
@@ -184,7 +185,7 @@ function wordsToNumber(input, options) {
   return intValue;
 }
 
-/** Alias: đọc chữ thành số tiền (bỏ "đồng", "chẵn", "xu"...). */
+/** Alias: read a money amount written in words (ignores "đồng", "chẵn", "xu", ...). */
 function wordsToAmount(input, options) {
   return wordsToNumber(input, options);
 }

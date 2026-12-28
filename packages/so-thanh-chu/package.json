@@ -1,7 +1,7 @@
 {
   "name": "so-thanh-chu",
   "version": "1.0.0",
-  "description": "Đọc số thành chữ tiếng Việt (doc so thanh chu): 1234567 -> \"Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy\". API ngắn gọn docSo()/docTien() + CLI, zero-dependency, ESM+CJS+TypeScript.",
+  "description": "Vietnamese number to words with a short API: docSo(1234567) -> \"Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy\". docSo()/docTien() plus CLI, zero dependencies, ESM + CJS + TypeScript.",
   "keywords": [
     "so-thanh-chu",
     "so thanh chu",

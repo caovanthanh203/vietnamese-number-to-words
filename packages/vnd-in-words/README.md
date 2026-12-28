@@ -5,40 +5,40 @@
 [![license](https://img.shields.io/npm/l/vnd-in-words.svg)](./LICENSE)
 [![github](https://img.shields.io/badge/github-source-181717?logo=github)](https://github.com/caovanthanh203/vietnamese-number-to-words)
 
-**Đọc số tiền VND bằng chữ cho hoá đơn, hợp đồng, phiếu thu/chi (so tien bang chu).**
+**Write VND amounts out in words for invoices, contracts and receipts.**
 
 ```js
 vndInWords(2000000, { full: true })        // "Hai triệu đồng chẵn"
-vndInWordsUpper(2500000)                   // "HAI TRIỆU NĂM TRĂM NGHÌN ĐỒNG CHẴN" — dòng "Số tiền bằng chữ"
+vndInWordsUpper(2500000)                   // "HAI TRIỆU NĂM TRĂM NGHÌN ĐỒNG CHẴN" — the amount-in-words line
 vndInWords(1234.56)                        // "Một nghìn hai trăm ba mươi bốn đồng năm mươi sáu xu"
 vndInWords(-5000, { negativeWord: 'Nợ' })  // "Nợ năm nghìn đồng"
 formatVnd(1234567, { symbol: true })       // "1.234.567 ₫"
 ```
 
-Zero-dependency (engine đọc số viết gọn ngay trong package), ESM + CJS + TypeScript.
+Zero dependencies (the number engine is inlined in this package), ESM + CJS + TypeScript.
 
-## Cài đặt
+## Install
 
 ```bash
 npm i vnd-in-words
 ```
 
-## Cách dùng
+## Usage
 
 ```js
 import vndInWords, { vndInWordsUpper, amountInWords, formatVnd } from 'vnd-in-words';
 
-// Dòng "Số tiền bằng chữ" trên hoá đơn GTGT / hợp đồng
+// The "amount in words" line on a VAT invoice / contract
 vndInWordsUpper(125050000);
 // "MỘT TRĂM HAI MƯƠI LĂM TRIỆU KHÔNG TRĂM NĂM MƯƠI NGHÌN ĐỒNG CHẴN"
 
-// Phiếu thu / phiếu chi
+// Receipts / payment vouchers
 vndInWords(500000, { unit: 'đồng', full: true }); // "Năm trăm nghìn đồng chẵn"
 
-// Tiền nợ
+// Outstanding debt
 vndInWords(750000, { negativeWord: 'Nợ' });       // "Nợ bảy trăm năm mươi nghìn đồng"
 
-// Đọc từ chuỗi số kiểu VN
+// Parse a Vietnamese formatted string
 vndInWords('1.234,56');   // "Một nghìn hai trăm ba mươi bốn đồng năm mươi sáu xu"
 ```
 
@@ -46,54 +46,57 @@ CommonJS: `const { vndInWords, formatVnd } = require('vnd-in-words');`
 
 ## API
 
-| Hàm | Mô tả |
+| Function | Description |
 | --- | --- |
-| `vndInWords(amount, options?)` | Đọc số tiền thành chữ |
-| `vndInWordsUpper(amount, options?)` | Bản hợp đồng: IN HOA + `"chẵn"` khi số tròn |
-| `amountInWords(amount, options?)` | Alias tiếng Anh (intent "amount in words") |
+| `vndInWords(amount, options?)` | Read a money amount as words |
+| `vndInWordsUpper(amount, options?)` | Contract variant: UPPER CASE plus `"chẵn"` when round |
+| `amountInWords(amount, options?)` | English alias (search intent "amount in words") |
 | `formatVnd(amount, {symbol?})` | `1234567` → `"1.234.567"`; `symbol:true` → `"1.234.567 ₫"` |
 
 ### Options
 
-| Option | Mặc định | Ý nghĩa |
+| Option | Default | Meaning |
 | --- | --- | --- |
-| `unit` | `"đồng"` | Đơn vị tiền tệ (`"VNĐ"`, `"USD"`, …) |
-| `subUnit` | `"xu"` | Đơn vị phần lẻ |
-| `uppercase` | `false` | IN HOA TOÀN BỘ |
-| `capitalize` | `true` | Viết hoa chữ đầu |
-| `full` | `false` | Thêm `"chẵn"` khi số tròn |
+| `unit` | `"đồng"` | Currency unit (`"VNĐ"`, `"USD"`, …) |
+| `subUnit` | `"xu"` | Subunit of the fraction |
+| `uppercase` | `false` | UPPER CASE EVERYTHING |
+| `capitalize` | `true` | Upper-case the first letter |
+| `full` | `false` | Append `"chẵn"` when the amount is round |
 | `fourAsTu` | `false` | `24` → `"hai mươi tư"` |
-| `negativeWord` | `"Âm"` | `"Âm"` hoặc `"Nợ"` |
-| `round` | – | `'round' \| 'floor' \| 'ceil'` làm tròn phần đồng |
-| `dropFraction` | `false` | Bỏ phần lẻ thay vì đọc `"xu"` |
+| `negativeWord` | `"Âm"` | `"Âm"` or `"Nợ"` |
+| `round` | – | `'round' \| 'floor' \| 'ceil'` rounds the whole units |
+| `dropFraction` | `false` | Drop the fraction instead of reading `"xu"` |
 
-`amount` nhận `number`, `bigint` hoặc `string` (`"1.234.567"`, `"1.234,56"`, `"1,234.56"`),
-tối đa 21 chữ số.
+`amount` accepts a `number`, `bigint` or `string` (`"1.234.567"`, `"1.234,56"`, `"1,234.56"`),
+up to 21 digits.
 
 ## FAQ
 
-**Hoá đơn điện tử cần dòng "Số tiền bằng chữ" viết hoa hết?**
-Dùng `vndInWordsUpper(soTien)` → `"HAI TRIỆU ĐỒNG CHẴN"`. Có `"chẵn"` tự động khi số tròn.
+**An e-invoice needs the whole "amount in words" line in upper case?**
+Use `vndInWordsUpper(amount)` → `"HAI TRIỆU ĐỒNG CHẴN"`. `"chẵn"` is added automatically when
+the amount is round.
 
-**Số tiền có phần lẻ (xu/hào) thì đọc sao?**
+**What about amounts with a fraction (xu/hào)?**
 `vndInWords(1234.56)` → `"Một nghìn hai trăm ba mươi bốn đồng năm mươi sáu xu"`.
-Muốn bỏ phần lẻ: `{ dropFraction: true }`; muốn làm tròn: `{ round: 'round' }`.
+Drop the fraction with `{ dropFraction: true }`, or round it with `{ round: 'round' }`.
 
-**Tiền nợ / số âm?** `vndInWords(-750000, { negativeWord: 'Nợ' })` → `"Nợ bảy trăm năm mươi nghìn đồng"`.
+**Negative amounts / debts?** `vndInWords(-750000, { negativeWord: 'Nợ' })` →
+`"Nợ bảy trăm năm mươi nghìn đồng"`.
 
-**Cần định dạng số kiểu Việt Nam?** `formatVnd(1234567)` → `"1.234.567"`, thêm `{ symbol: true }` → `"1.234.567 ₫"`.
+**Need Vietnamese number formatting?** `formatVnd(1234567)` → `"1.234.567"`,
+add `{ symbol: true }` → `"1.234.567 ₫"`.
 
-## Hệ sinh thái
+## Ecosystem
 
-| Package | Việc |
+| Package | What it does |
 | --- | --- |
-| [`vietnamese-number-to-words`](https://www.npmjs.com/package/vietnamese-number-to-words) | số → chữ (engine gốc) |
-| [`so-thanh-chu`](https://www.npmjs.com/package/so-thanh-chu) | bí danh tiếng Việt `docSo()` + CLI |
-| `vnd-in-words` | **package này** — số tiền cho hoá đơn/hợp đồng |
-| [`vietnamese-words-to-number`](https://www.npmjs.com/package/vietnamese-words-to-number) | chữ → số |
-| [`vietnamese-date-words`](https://www.npmjs.com/package/vietnamese-date-words) | ngày tháng năm bằng chữ |
+| [`vietnamese-number-to-words`](https://www.npmjs.com/package/vietnamese-number-to-words) | number → words (the base engine) |
+| [`so-thanh-chu`](https://www.npmjs.com/package/so-thanh-chu) | Vietnamese alias `docSo()` + CLI |
+| `vnd-in-words` | **this package** — amounts for invoices/contracts |
+| [`vietnamese-words-to-number`](https://www.npmjs.com/package/vietnamese-words-to-number) | words → number |
+| [`vietnamese-date-words`](https://www.npmjs.com/package/vietnamese-date-words) | dates in words |
 
-- Mã nguồn (monorepo): [github.com/caovanthanh203/vietnamese-number-to-words](https://github.com/caovanthanh203/vietnamese-number-to-words/tree/main/packages/vnd-in-words) — báo lỗi/đề xuất tại [Issues](https://github.com/caovanthanh203/vietnamese-number-to-words/issues)
+- Source (monorepo): [github.com/caovanthanh203/vietnamese-number-to-words](https://github.com/caovanthanh203/vietnamese-number-to-words/tree/main/packages/vnd-in-words) — report bugs or ideas in [Issues](https://github.com/caovanthanh203/vietnamese-number-to-words/issues)
 
 ## License
 

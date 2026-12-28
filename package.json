@@ -2,7 +2,7 @@
   "name": "vn-text-kit-monorepo",
   "version": "1.1.0",
   "private": true,
-  "description": "Monorepo (hub) cho hệ sinh thái package tiếng Việt: số thành chữ, tiền bằng chữ, chữ thành số, ngày tháng bằng chữ.",
+  "description": "Monorepo hub for the Vietnamese text/number packages: number to words, amounts in words, words to number, dates in words.",
   "workspaces": [
     "packages/*"
   ],

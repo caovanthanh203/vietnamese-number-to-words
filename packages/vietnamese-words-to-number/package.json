@@ -1,7 +1,7 @@
 {
   "name": "vietnamese-words-to-number",
   "version": "1.0.0",
-  "description": "Đọc chữ tiếng Việt thành số (words to number, ngược của số thành chữ): \"Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy\" -> 1234567. Nhận chữ có dấu hoặc không dấu, âm, rưỡi, phẩy; BigInt; ESM+CJS+TypeScript; zero-dependency.",
+  "description": "Convert Vietnamese words to a number (words to number): \"Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy\" -> 1234567. Accepts accent-free text, BigInt, ESM + CJS + TypeScript.",
   "keywords": [
     "vietnamese-words-to-number",
     "words-to-number",

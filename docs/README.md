@@ -1,15 +1,14 @@
-# docs/ — landing page tĩnh (SEO Google)
+# docs/ — static landing page (Google SEO)
 
-`index.html` là trang giới thiệu hệ sinh thái (tiếng Việt), có meta description/keywords,
-Open Graph và JSON-LD (`SoftwareSourceCode` + `FAQPage`) để Google hiểu nội dung.
+`index.html` introduces the ecosystem, with a meta description/keywords, Open Graph tags and
+JSON-LD (`SoftwareSourceCode` + `FAQPage`) so Google understands the content.
 
-## Đưa lên mạng
+## Publishing it
 
-Repo đã có: <https://github.com/caovanthanh203/vietnamese-number-to-words> (nhánh `main`).
+The repo already exists: <https://github.com/caovanthanh203/vietnamese-number-to-words> (branch `main`).
 
-1. Bật GitHub Pages: **Settings → Pages → Source: Deploy from a branch → Branch `main`, folder `/docs`**.
-2. URL sẽ là `https://caovanthanh203.github.io/vietnamese-number-to-words/`
-   (đã điền sẵn trong `index.html` — `canonical` + `og:url`, `robots.txt`, `sitemap.xml`).
+1. Enable GitHub Pages: **Settings → Pages → Source: Deploy from a branch → Branch `main`, folder `/docs`**.
+2. The URL becomes `https://caovanthanh203.github.io/vietnamese-number-to-words/`
+   (already filled into `index.html` — `canonical` + `og:url`, `robots.txt`, `sitemap.xml`).
 3. Submit `https://caovanthanh203.github.io/vietnamese-number-to-words/sitemap.xml`
-   lên Google Search Console.
-
+   to Google Search Console.

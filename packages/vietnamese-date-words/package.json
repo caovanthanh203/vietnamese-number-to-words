@@ -1,7 +1,7 @@
 {
   "name": "vietnamese-date-words",
   "version": "1.0.0",
-  "description": "Đọc ngày tháng năm bằng chữ tiếng Việt (date to Vietnamese words): \"2025-03-15\" -> \"Ngày mười lăm tháng ba năm hai nghìn không trăm hai mươi lăm\", kèm thứ trong tuần, tháng/năm bằng chữ — dùng cho hợp đồng, hoá đơn, giấy tờ. ESM+CJS+TypeScript.",
+  "description": "Read dates in Vietnamese words: \"2025-03-15\" -> \"Ngày mười lăm tháng ba năm hai nghìn không trăm hai mươi lăm\", plus month/year text and weekday names. ESM + CJS + TypeScript.",
   "keywords": [
     "vietnamese-date-words",
     "date-to-words",

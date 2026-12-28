@@ -1,17 +1,17 @@
 'use strict';
 
 /**
- * vnd-in-words — đọc SỐ TIỀN thành chữ cho hoá đơn / hợp đồng / phiếu thu-chi.
- * Chuẩn đầu ra: "Hai triệu đồng chẵn", "Một nghìn hai trăm ba mươi bốn đồng năm mươi sáu xu",
- * viết hoa toàn bộ cho dòng "Số tiền bằng chữ" trên chứng từ.
- * Zero-dependency: tự đọc số bằng engine của vietnamese-number-to-words (không cần cài thêm gì).
+ * vnd-in-words — read a MONEY AMOUNT aloud for invoices, contracts and receipts.
+ * Output style: "Hai triệu đồng chẵn", "Một nghìn hai trăm ba mươi bốn đồng năm mươi sáu xu",
+ * and full upper case for the "amount in words" line on official documents.
+ * Zero dependencies: the number reading is implemented here, nothing else to install.
  */
 
 const DIGITS = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
 const SCALES = ['', 'nghìn', 'triệu', 'tỷ', 'nghìn tỷ', 'triệu tỷ', 'tỷ tỷ'];
 const MAX_DIGITS = 21;
 
-/** Đọc 1 nhóm 3 chữ số. */
+/** Read one group of three digits. */
 function readGroup(n, forceHundred, fourAsTu) {
   const out = [];
   const h = Math.floor(n / 100);
@@ -37,13 +37,13 @@ function readGroup(n, forceHundred, fourAsTu) {
   return out;
 }
 
-/** Đọc chuỗi chữ số nguyên (không dấu, không rỗng) thành chữ, chữ thường. */
+/** Read a non-empty digit string as lower-case words. */
 function readDigits(digits, fourAsTu) {
   const groups = [];
   for (let end = digits.length; end > 0; end -= 3) {
     groups.unshift(Number(digits.slice(Math.max(0, end - 3), end)));
   }
-  if (groups.length > SCALES.length) throw new RangeError('Số quá lớn');
+  if (groups.length > SCALES.length) throw new RangeError('Number too large');
 
   const words = [];
   let started = false;
@@ -58,23 +58,23 @@ function readDigits(digits, fourAsTu) {
   return started ? words.join(' ') : 'không';
 }
 
-/** Tách input thành { negative, intDigits, fracDigits } — chấp nhận 1.234.567 / 1234,56 / 1.234,56. */
+/** Split the input into { negative, intDigits, fracDigits } — accepts 1.234.567 / 1234,56 / 1.234,56. */
 function parseAmount(input) {
   if (typeof input === 'number') {
-    if (!Number.isFinite(input)) throw new TypeError('Số tiền không hợp lệ (NaN/Infinity)');
+    if (!Number.isFinite(input)) throw new TypeError('Invalid amount (NaN/Infinity)');
     return parseAmount(String(input));
   }
   if (typeof input === 'bigint') return parseAmount(input.toString());
-  if (typeof input !== 'string') throw new TypeError('Số tiền phải là number, bigint hoặc string');
+  if (typeof input !== 'string') throw new TypeError('Amount must be a number, bigint or string');
 
   let s = input.trim().replace(/[\s_₫]/g, '').replace(/đ|d$/i, '');
-  if (!s) throw new TypeError('Chuỗi rỗng');
+  if (!s) throw new TypeError('Empty string');
 
   let negative = false;
   if (s[0] === '-') { negative = true; s = s.slice(1); }
   else if (s[0] === '+') s = s.slice(1);
 
-  // Bỏ ký hiệu tiền tệ phía trước: VND, VNĐ, ₫
+  // Strip a leading currency symbol: VND, VNĐ, ₫
   s = s.replace(/^(vnd|vnđ|vnđ|₫)/i, '');
 
   let intPart = s;
@@ -84,14 +84,14 @@ function parseAmount(input) {
   const hasComma = s.includes(',');
 
   if (hasDot && hasComma) {
-    // Dạng VN: 1.234.567,89 -> chấm là phân cách nghìn, phẩy là thập phân
+    // Vietnamese style: 1.234.567,89 -> dot groups thousands, comma is the decimal mark
     if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
       const i = s.lastIndexOf(',');
       intPart = s.slice(0, i);
       fracPart = s.slice(i + 1);
       intPart = intPart.replace(/\./g, '');
     } else {
-      // Dạng EN: 1,234,567.89
+      // English style: 1,234,567.89
       const i = s.lastIndexOf('.');
       intPart = s.slice(0, i).replace(/,/g, '');
       fracPart = s.slice(i + 1);
@@ -113,10 +113,10 @@ function parseAmount(input) {
   }
 
   if (!/^\d*$/.test(intPart) || !/^\d*$/.test(fracPart)) {
-    throw new TypeError('Không phải số tiền hợp lệ: ' + input);
+    throw new TypeError('Not a valid amount: ' + input);
   }
   intPart = (intPart || '0').replace(/^0+(?=\d)/, '') || '0';
-  if (intPart.length > MAX_DIGITS) throw new RangeError('Số tiền quá lớn (tối đa ' + MAX_DIGITS + ' chữ số)');
+  if (intPart.length > MAX_DIGITS) throw new RangeError('Amount too large (max ' + MAX_DIGITS + ' digits)');
   return { negative, intDigits: intPart, fracDigits: fracPart };
 }
 
@@ -125,18 +125,18 @@ function upperFirst(s) {
 }
 
 /**
- * Đọc số tiền thành chữ.
+ * Read a money amount as words.
  * @param {number|bigint|string} amount
  * @param {object} [options]
- * @param {string} [options.unit='đồng']      đơn vị tiền tệ
- * @param {string} [options.subUnit='xu']     đơn vị phần lẻ
- * @param {boolean} [options.uppercase=false] IN HOA TOÀN BỘ (dòng "Số tiền bằng chữ")
- * @param {boolean} [options.capitalize=true] viết hoa chữ đầu
- * @param {boolean} [options.full=false]      thêm "chẵn" khi số tròn (hoá đơn)
+ * @param {string} [options.unit='đồng']      main currency unit
+ * @param {string} [options.subUnit='xu']     subunit of the fraction
+ * @param {boolean} [options.uppercase=false] UPPER CASE EVERYTHING (the "amount in words" line)
+ * @param {boolean} [options.capitalize=true] upper-case the first letter
+ * @param {boolean} [options.full=false]      append "chẵn" when there is no fraction (invoices)
  * @param {boolean} [options.fourAsTu=false]  24 -> "hai mươi tư"
- * @param {string} [options.negativeWord='Âm'] "Âm" hoặc "Nợ"
- * @param {'round'|'floor'|'ceil'} [options.round] làm tròn phần đồng trước khi đọc
- * @param {boolean} [options.dropFraction=false] bỏ phần lẻ thay vì đọc "xu"
+ * @param {string} [options.negativeWord='Âm'] prefix for negatives: "Âm" or "Nợ"
+ * @param {'round'|'floor'|'ceil'} [options.round] round the whole units before reading
+ * @param {boolean} [options.dropFraction=false] drop the fraction instead of reading "xu"
  * @returns {string}
  */
 function vndInWords(amount, options) {
@@ -147,7 +147,7 @@ function vndInWords(amount, options) {
 
   let { negative, intDigits, fracDigits } = parseAmount(amount);
 
-  // Làm tròn phần đồng nếu được yêu cầu
+  // Round the whole units when requested
   if (opt.round && fracDigits) {
     const up = /^[5-9]/.test(fracDigits);
     const roundUp = opt.round === 'ceil' || (opt.round === 'round' && up);
@@ -160,7 +160,7 @@ function vndInWords(amount, options) {
 
   if (opt.dropFraction) fracDigits = '';
 
-  // Phần lẻ: pad 2 chữ số, đọc như số nguyên + đơn vị lẻ
+  // Fraction: pad to 2 digits, read as an integer plus the subunit
   let fracValue = 0;
   if (fracDigits) {
     const padded = (fracDigits + '00').slice(0, 2);
@@ -174,7 +174,7 @@ function vndInWords(amount, options) {
   if (unit) words += ' ' + unit;
 
   if (fracValue > 0) {
-    // "một nghìn đồng linh năm xu" cho phần lẻ < 10
+    // "một nghìn đồng linh năm xu" when the fraction is below 10
     words += (fracValue < 10 ? ' linh ' : ' ') + readDigits(String(fracValue), opt.fourAsTu === true) + ' ' + subUnit;
   } else if (opt.full && !isZero) {
     words += ' chẵn';
@@ -189,17 +189,17 @@ function vndInWords(amount, options) {
   return opt.capitalize === false ? words : upperFirst(words);
 }
 
-/** Alias cho hợp đồng/hoá đơn: viết hoa toàn bộ + "chẵn" khi tròn. */
+/** Alias for contracts/invoices: all upper case plus "chẵn" when the amount is round. */
 function vndInWordsUpper(amount, options) {
   return vndInWords(amount, Object.assign({ uppercase: true, full: true }, options));
 }
 
-/** Alias tiếng Anh (intent "amount in words"). */
+/** English-friendly alias (search intent "amount in words"). */
 function amountInWords(amount, options) {
   return vndInWords(amount, options);
 }
 
-/** Định dạng số tiền kiểu VN: 1234567 -> "1.234.567" (symbol: true -> "1.234.567 ₫"). */
+/** Format an amount the Vietnamese way: 1234567 -> "1.234.567" (symbol: true -> "1.234.567 ₫"). */
 function formatVnd(amount, options) {
   const opt = options || {};
   const { negative, intDigits, fracDigits } = parseAmount(amount);

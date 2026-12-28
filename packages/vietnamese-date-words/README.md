@@ -5,7 +5,7 @@
 [![license](https://img.shields.io/npm/l/vietnamese-date-words.svg)](./LICENSE)
 [![github](https://img.shields.io/badge/github-source-181717?logo=github)](https://github.com/caovanthanh203/vietnamese-number-to-words)
 
-**Đọc ngày tháng năm bằng chữ tiếng Việt (ngay thang nam bang chu)** — dùng cho hợp đồng, hoá đơn, giấy tờ.
+**Read dates out loud in Vietnamese words** — for contracts, invoices and paperwork.
 
 ```js
 dateToWords('2025-03-15')
@@ -18,16 +18,16 @@ monthYearToWords(3, 2025)   // "Tháng ba năm hai nghìn không trăm hai mươ
 weekdayName('2025-03-15')   // "Thứ Bảy"
 ```
 
-ESM + CJS + TypeScript, kiểm tra ngày hợp lệ (kể cả năm nhuận), dùng engine của
+ESM + CJS + TypeScript, validates the date (leap years included) and reuses the engine of
 [`vietnamese-number-to-words`](https://www.npmjs.com/package/vietnamese-number-to-words).
 
-## Cài đặt
+## Install
 
 ```bash
 npm i vietnamese-date-words
 ```
 
-## Cách dùng
+## Usage
 
 ```js
 import dateToWords, { monthYearToWords, weekdayName, yearToWords, parseDate } from 'vietnamese-date-words';
@@ -42,44 +42,47 @@ yearToWords(2025);            // "hai nghìn không trăm hai mươi lăm"
 parseDate('29/02/2024');      // { day: 29, month: 2, year: 2024 }
 monthYearToWords(3, 2025, { short: true }); // "Tháng ba 2025"
 
-dateToWords('29/02/2025');    // throws RangeError (2025 không nhuận)
+dateToWords('29/02/2025');    // throws RangeError (2025 is not a leap year)
 ```
 
 ## API
 
-| Hàm | Mô tả |
+| Function | Description |
 | --- | --- |
-| `dateToWords(input, options?)` | Đọc ngày đầy đủ |
+| `dateToWords(input, options?)` | Read a full date |
 | `monthYearToWords(month, year, options?)` | `"Tháng ba năm ..."`, `short:true` → `"Tháng ba 2025"` |
 | `weekdayName(input)` | `"Thứ Hai"` … `"Chủ Nhật"` |
-| `yearToWords(year)` | Đọc năm |
-| `parseDate(input)` | Chuẩn hoá về `{day, month, year}` |
+| `yearToWords(year)` | Read a year |
+| `parseDate(input)` | Normalise into `{day, month, year}` |
 
-- `input`: `Date`, `"YYYY-MM-DD"`, `"DD/MM/YYYY"` (chuẩn VN), `{day, month, year}` hoặc timestamp (ms).
-- `options`: `{ prefix?: boolean (mặc định true), capitalize?: boolean (true), weekday?: boolean (false) }`.
+- `input`: `Date`, `"YYYY-MM-DD"`, `"DD/MM/YYYY"` (Vietnamese convention),
+  `{day, month, year}` or a timestamp in ms.
+- `options`: `{ prefix?: boolean (default true), capitalize?: boolean (default true), weekday?: boolean (default false) }`.
 
 ## FAQ
 
-**Hợp đồng cần "ngày ... tháng ... năm ..." bằng chữ?**
+**A contract needs the "ngày ... tháng ... năm ..." line in words?**
 `dateToWords('2025-03-15')` → `"Ngày mười lăm tháng ba năm hai nghìn không trăm hai mươi lăm"`.
 
-**Thêm thứ trong tuần?** `{ weekday: true }` → `"Thứ Bảy, ngày mười lăm tháng ba năm ..."`.
+**Add the weekday?** `{ weekday: true }` → `"Thứ Bảy, ngày mười lăm tháng ba năm ..."`.
 
-**Nhận định dạng nào?** `Date`, `"YYYY-MM-DD"`, `"DD/MM/YYYY"` (chuẩn VN), `{day, month, year}`, timestamp.
+**Which formats are accepted?** `Date`, `"YYYY-MM-DD"`, `"DD/MM/YYYY"` (Vietnamese convention),
+`{day, month, year}` and timestamps.
 
-**Ngày không hợp lệ?** Ném `RangeError` (vd 29/02 năm không nhuận) — an toàn cho chứng từ.
+**What about invalid dates?** It throws a `RangeError` (e.g. 29/02 in a non-leap year), which is
+safe for documents.
 
-## Hệ sinh thái
+## Ecosystem
 
-| Package | Việc |
+| Package | What it does |
 | --- | --- |
-| [`vietnamese-number-to-words`](https://www.npmjs.com/package/vietnamese-number-to-words) | số → chữ |
-| [`so-thanh-chu`](https://www.npmjs.com/package/so-thanh-chu) | bí danh tiếng Việt `docSo()` + CLI |
-| [`vnd-in-words`](https://www.npmjs.com/package/vnd-in-words) | số tiền cho hoá đơn/hợp đồng |
-| [`vietnamese-words-to-number`](https://www.npmjs.com/package/vietnamese-words-to-number) | chữ → số |
-| `vietnamese-date-words` | **package này** — ngày tháng năm bằng chữ |
+| [`vietnamese-number-to-words`](https://www.npmjs.com/package/vietnamese-number-to-words) | number → words |
+| [`so-thanh-chu`](https://www.npmjs.com/package/so-thanh-chu) | Vietnamese alias `docSo()` + CLI |
+| [`vnd-in-words`](https://www.npmjs.com/package/vnd-in-words) | amounts for invoices/contracts |
+| [`vietnamese-words-to-number`](https://www.npmjs.com/package/vietnamese-words-to-number) | words → number |
+| `vietnamese-date-words` | **this package** — dates in words |
 
-- Mã nguồn (monorepo): [github.com/caovanthanh203/vietnamese-number-to-words](https://github.com/caovanthanh203/vietnamese-number-to-words/tree/main/packages/vietnamese-date-words) — báo lỗi/đề xuất tại [Issues](https://github.com/caovanthanh203/vietnamese-number-to-words/issues)
+- Source (monorepo): [github.com/caovanthanh203/vietnamese-number-to-words](https://github.com/caovanthanh203/vietnamese-number-to-words/tree/main/packages/vietnamese-date-words) — report bugs or ideas in [Issues](https://github.com/caovanthanh203/vietnamese-number-to-words/issues)
 
 ## License
 

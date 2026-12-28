@@ -1,5 +1,5 @@
 'use strict';
-/** Bản CJS của so-thanh-chu (require('so-thanh-chu')). */
+/** CJS build of so-thanh-chu (require('so-thanh-chu')). */
 const core = require('vietnamese-number-to-words');
 
 const docSo = core.toWords;

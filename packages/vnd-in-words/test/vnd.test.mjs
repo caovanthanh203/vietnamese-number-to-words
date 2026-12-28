@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vndInWords, { vndInWordsUpper, amountInWords, formatVnd } from '../src/index.mjs';
 
-test('đọc số tiền cơ bản', () => {
+test('reads a basic money amount', () => {
   assert.equal(vndInWords(0), 'Không đồng');
   assert.equal(vndInWords(1000), 'Một nghìn đồng');
   assert.equal(vndInWords(1234567), 'Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy đồng');
@@ -11,12 +11,12 @@ test('đọc số tiền cơ bản', () => {
   assert.equal(vndInWords(1234, { capitalize: false }), 'một nghìn hai trăm ba mươi bốn đồng');
 });
 
-test('viết hoa cho dòng "Số tiền bằng chữ"', () => {
+test('upper case for the "amount in words" line', () => {
   assert.equal(vndInWordsUpper(2500000), 'HAI TRIỆU NĂM TRĂM NGHÌN ĐỒNG CHẴN');
   assert.equal(amountInWords(1000000, { uppercase: true }), 'MỘT TRIỆU ĐỒNG');
 });
 
-test('phần lẻ (xu) và số âm', () => {
+test('fraction (xu) and negative amounts', () => {
   assert.equal(vndInWords(1234.56), 'Một nghìn hai trăm ba mươi bốn đồng năm mươi sáu xu');
   assert.equal(vndInWords(1000.05), 'Một nghìn đồng linh năm xu');
   assert.equal(vndInWords(-5000), 'Âm năm nghìn đồng');
@@ -26,7 +26,7 @@ test('phần lẻ (xu) và số âm', () => {
   assert.equal(vndInWords(1234.4, { round: 'round' }), 'Một nghìn hai trăm ba mươi bốn đồng');
 });
 
-test('nhận chuỗi số kiểu VN/EN', () => {
+test('accepts Vietnamese/English number strings', () => {
   assert.equal(vndInWords('1.234.567'), 'Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy đồng');
   assert.equal(vndInWords('1.234,56'), 'Một nghìn hai trăm ba mươi bốn đồng năm mươi sáu xu');
   assert.equal(vndInWords('1000000000000000'), 'Một triệu tỷ đồng');
@@ -42,7 +42,7 @@ test('formatVnd', () => {
   assert.equal(formatVnd(-1000), '-1.000');
 });
 
-test('dữ liệu lỗi', () => {
+test('invalid input', () => {
   assert.throws(() => vndInWords('abc'), TypeError);
   assert.throws(() => vndInWords(NaN), TypeError);
   assert.throws(() => vndInWords(Infinity), TypeError);

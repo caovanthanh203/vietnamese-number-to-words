@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Đọc số thành chữ tiếng Việt trong JavaScript — vietnamese-number-to-words, so-thanh-chu, vnd-in-words</title>
-<meta name="description" content="Bộ package JS/TS miễn phí: đọc số thành chữ tiếng Việt, số tiền bằng chữ cho hoá đơn (VND), chữ thành số, ngày tháng năm bằng chữ. Zero-dependency, ESM + CJS + TypeScript, có CLI.">
-<meta name="keywords" content="đọc số thành chữ, số thành chữ javascript, số tiền bằng chữ, doc so thanh chu, vietnamese number to words, vnd in words, chữ thành số, ngày tháng năm bằng chữ, npm, nodejs">
+<title>Vietnamese number to words in JavaScript — vietnamese-number-to-words, so-thanh-chu, vnd-in-words</title>
+<meta name="description" content="Free JS/TS packages: convert numbers to Vietnamese words, write VND amounts in words for invoices, parse words back to numbers, and read dates in words. Zero dependencies, ESM + CJS + TypeScript, CLI included.">
+<meta name="keywords" content="number to words, vietnamese number to words, amount in words, vnd in words, words to number, vietnamese date words, doc so thanh chu, doc so thanh chu javascript, so tien bang chu, npm, nodejs">
 <link rel="canonical" href="https://caovanthanh203.github.io/vietnamese-number-to-words/">
-<meta property="og:title" content="Đọc số thành chữ tiếng Việt trong JavaScript">
-<meta property="og:description" content="number to Vietnamese words, số tiền bằng chữ cho hoá đơn, chữ thành số, ngày tháng bằng chữ — zero-dependency, TypeScript, CLI.">
+<meta property="og:title" content="Vietnamese number to words in JavaScript">
+<meta property="og:description" content="number to Vietnamese words, VND amounts in words for invoices, words to number, dates in words — zero dependencies, TypeScript, CLI.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://caovanthanh203.github.io/vietnamese-number-to-words/">
 <meta property="og:site_name" content="vietnamese-number-to-words">
@@ -29,20 +29,21 @@
 </head>
 <body>
 
-<h1>Đọc số thành chữ tiếng Việt trong JavaScript / TypeScript</h1>
-<p class="lead">Bộ package npm <strong>miễn phí, zero-dependency</strong>: chuyển số thành chữ tiếng Việt
-(<em>1234567 → “Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy”</em>), đọc
-<strong>số tiền VND bằng chữ</strong> cho hoá đơn – hợp đồng, chiều ngược lại <strong>chữ thành số</strong>,
-và <strong>ngày tháng năm bằng chữ</strong>. Hỗ trợ ESM + CommonJS + TypeScript + BigInt, có CLI.</p>
+<h1>Vietnamese number to words in JavaScript / TypeScript</h1>
+<p class="lead">A family of <strong>free, zero-dependency</strong> npm packages: convert numbers into
+Vietnamese words (<em>1234567 → “Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy”</em>),
+write <strong>VND amounts in words</strong> for invoices and contracts, parse <strong>words back into
+numbers</strong>, and read <strong>dates in words</strong>. ESM + CommonJS + TypeScript + BigInt,
+with a CLI.</p>
 
-<h2>1. Cài đặt</h2>
-<pre><code>npm i vietnamese-number-to-words     # số → chữ (engine gốc)
-npm i vnd-in-words                   # số tiền hoá đơn: IN HOA, "đồng chẵn", xu, số âm
-npm i so-thanh-chu                   # alias tiếng Việt: docSo(), docTien() + CLI sothanhchu
-npm i vietnamese-words-to-number     # chữ → số
-npm i vietnamese-date-words          # ngày tháng năm bằng chữ</code></pre>
+<h2>1. Install</h2>
+<pre><code>npm i vietnamese-number-to-words     # number → words (base engine)
+npm i vnd-in-words                   # invoice amounts: UPPER CASE, "đồng chẵn", cents, negatives
+npm i so-thanh-chu                   # Vietnamese alias API: docSo(), docTien() + sothanhchu CLI
+npm i vietnamese-words-to-number     # words → number
+npm i vietnamese-date-words          # dates in words</code></pre>
 
-<h2>2. Dùng nhanh</h2>
+<h2>2. Quick start</h2>
 <pre><code>import toWords, { toWordsCurrency } from 'vietnamese-number-to-words';
 
 toWords(1234567);        // "Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy"
@@ -60,36 +61,39 @@ import { wordsToNumber } from 'vietnamese-words-to-number';
 
 dateToWords('2025-03-15');  // "Ngày mười lăm tháng ba năm hai nghìn không trăm hai mươi lăm"
 wordsToNumber('hai mươi mốt');            // 21
-wordsToNumber('mot trieu hai tram');      // 1200000 (chữ không dấu)</code></pre>
+wordsToNumber('mot trieu hai tram');      // 1200000 (accent-free text)</code></pre>
 
-<h2>3. Các package trong hệ sinh thái</h2>
+<h2>3. Packages in the ecosystem</h2>
 <table>
-  <tr><th>Package</th><th>Việc</th></tr>
-  <tr><td><a href="https://www.npmjs.com/package/vietnamese-number-to-words">vietnamese-number-to-words</a></td><td>số → chữ, tới 21 chữ số, CLI <code>npx docso</code></td></tr>
-  <tr><td><a href="https://www.npmjs.com/package/vnd-in-words">vnd-in-words</a></td><td>số tiền bằng chữ cho hoá đơn, hợp đồng, phiếu thu/chi</td></tr>
-  <tr><td><a href="https://www.npmjs.com/package/so-thanh-chu">so-thanh-chu</a></td><td>đọc số thành chữ với API tiếng Việt <code>docSo()</code>, <code>docTien()</code></td></tr>
-  <tr><td><a href="https://www.npmjs.com/package/vietnamese-words-to-number">vietnamese-words-to-number</a></td><td>chữ → số (parser ngược)</td></tr>
-  <tr><td><a href="https://www.npmjs.com/package/vietnamese-date-words">vietnamese-date-words</a></td><td>ngày tháng năm bằng chữ, thứ trong tuần</td></tr>
+  <tr><th>Package</th><th>What it does</th></tr>
+  <tr><td><a href="https://www.npmjs.com/package/vietnamese-number-to-words">vietnamese-number-to-words</a></td><td>number → words, up to 21 digits, CLI <code>npx docso</code></td></tr>
+  <tr><td><a href="https://www.npmjs.com/package/vnd-in-words">vnd-in-words</a></td><td>amounts in words for invoices, contracts and receipts</td></tr>
+  <tr><td><a href="https://www.npmjs.com/package/so-thanh-chu">so-thanh-chu</a></td><td>number to words with the Vietnamese API <code>docSo()</code>, <code>docTien()</code></td></tr>
+  <tr><td><a href="https://www.npmjs.com/package/vietnamese-words-to-number">vietnamese-words-to-number</a></td><td>words → number (reverse parser)</td></tr>
+  <tr><td><a href="https://www.npmjs.com/package/vietnamese-date-words">vietnamese-date-words</a></td><td>dates in words plus weekday names</td></tr>
 </table>
 
-<h2>4. Câu hỏi thường gặp</h2>
-<h3>Làm sao chuyển số tiền VND thành chữ tiếng Việt?</h3>
-<p>Dùng <code>toWordsCurrency(25000)</code> hoặc <code>vndInWords(25000, { full: true })</code> →
-“Hai mươi lăm nghìn đồng chẵn”. Với hoá đơn, dùng <code>vndInWordsUpper()</code> để in hoa toàn bộ dòng “Số tiền bằng chữ”.</p>
+<h2>4. FAQ</h2>
+<h3>How do I write a VND amount in words in JavaScript?</h3>
+<p>Call <code>toWordsCurrency(25000)</code> or <code>vndInWords(25000, { full: true })</code> →
+“Hai mươi lăm nghìn đồng chẵn”. For invoices use <code>vndInWordsUpper()</code> to upper-case the
+whole “amount in words” line.</p>
 
-<h3>Package có dùng được trong trình duyệt, React, React Native, Node 14+ không?</h3>
-<p>Có. Thuần JavaScript, không dùng API của Node, không có dependency; <code>sideEffects: false</code>,
-đóng gói được bằng Vite/Webpack/esbuild, dùng với CommonJS qua <code>require()</code>.</p>
+<h3>Does it work in the browser, React, React Native and Node 14+?</h3>
+<p>Yes. Plain JavaScript, no Node APIs, no dependencies; <code>sideEffects: false</code>, bundles
+with Vite/Webpack/esbuild, and CommonJS works through <code>require()</code>.</p>
 
-<h3>Đọc được số lớn đến đâu?</h3>
-<p>Tới 21 chữ số (<em>tỷ tỷ</em>) bằng <code>BigInt</code> hoặc chuỗi số: <code>toWords('1234567890123456789')</code>.</p>
+<h3>How large a number can it read?</h3>
+<p>Up to 21 digits (<em>tỷ tỷ</em>) using <code>BigInt</code> or a numeric string:
+<code>toWords('1234567890123456789')</code>.</p>
 
-<h3>Quy tắc tiếng Việt có đúng chuẩn không?</h3>
-<p>Có: <em>lẻ/linh</em> (1005 → “Một nghìn không trăm lẻ năm”), <em>mốt</em> (21), <em>lăm</em> (15, 25),
-tùy chọn <em>tư</em> (24), <em>không trăm</em> ở bậc dưới, và các bậc <em>nghìn / triệu / tỷ / nghìn tỷ / triệu tỷ</em>.</p>
+<h3>Are the Vietnamese reading rules correct?</h3>
+<p>Yes: <em>lẻ/linh</em> (1005 → “Một nghìn không trăm lẻ năm”), <em>mốt</em> (21), <em>lăm</em> (15, 25),
+optional <em>tư</em> (24), <em>không trăm</em> for lower scales, and the scales <em>nghìn / triệu / tỷ /
+nghìn tỷ / triệu tỷ</em>.</p>
 
-<h3>Đọc số thành chữ không cần dấu tiếng Việt (gõ nhanh)?</h3>
-<p>Package <code>so-thanh-chu</code>: <code>docSo(1234567)</code>, hoặc CLI <code>npx sothanhchu 1234567</code>.</p>
+<h3>Reading numbers with an accent-free Vietnamese API (fast typing)?</h3>
+<p>Use <code>so-thanh-chu</code>: <code>docSo(1234567)</code>, or the CLI <code>npx sothanhchu 1234567</code>.</p>
 
 <script type="application/ld+json">
 {
@@ -98,10 +102,10 @@ tùy chọn <em>tư</em> (24), <em>không trăm</em> ở bậc dưới, và các
     {
       "@type": "SoftwareSourceCode",
       "name": "vietnamese-number-to-words",
-      "description": "Convert number to Vietnamese words — đọc số thành chữ tiếng Việt, số tiền bằng chữ (VND), zero-dependency, ESM+CJS+TypeScript+BigInt, CLI.",
+      "description": "Convert number to Vietnamese words — numbers, VND amounts, zero dependencies, ESM+CJS+TypeScript+BigInt, CLI.",
       "programmingLanguage": ["JavaScript", "TypeScript"],
       "license": "https://opensource.org/licenses/MIT",
-      "keywords": "đọc số thành chữ, số tiền bằng chữ, vietnamese number to words, vnd in words, number to words",
+      "keywords": "number to words, vietnamese number to words, amount in words, vnd in words, doc so thanh chu",
       "author": { "@type": "Person", "name": "caovanthanh203" }
     },
     {
@@ -109,18 +113,18 @@ tùy chọn <em>tư</em> (24), <em>không trăm</em> ở bậc dưới, và các
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Làm sao chuyển số tiền VND thành chữ tiếng Việt trong JavaScript?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Dùng package vietnamese-number-to-words: toWordsCurrency(25000) → \"Hai mươi lăm nghìn đồng\", hoặc vnd-in-words: vndInWords(25000, {full:true}) → \"Hai mươi lăm nghìn đồng chẵn\"." }
+          "name": "How do I write a VND amount in words in JavaScript?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use vietnamese-number-to-words: toWordsCurrency(25000) → \"Hai mươi lăm nghìn đồng\", or vnd-in-words: vndInWords(25000, {full:true}) → \"Hai mươi lăm nghìn đồng chẵn\"." }
         },
         {
           "@type": "Question",
-          "name": "Có package nào đọc số thành chữ không dấu tiếng Việt?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Có, so-thanh-chu: docSo(1234567) và CLI npx sothanhchu 1234567." }
+          "name": "Is there a package that reads numbers with an accent-free Vietnamese API?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, so-thanh-chu: docSo(1234567) and the CLI npx sothanhchu 1234567." }
         },
         {
           "@type": "Question",
-          "name": "Đọc được số lớn đến đâu?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Tới 21 chữ số (tỷ tỷ) bằng BigInt hoặc chuỗi số." }
+          "name": "How large a number can it read?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Up to 21 digits (tỷ tỷ) using BigInt or a numeric string." }
         }
       ]
     }
@@ -129,7 +133,7 @@ tùy chọn <em>tư</em> (24), <em>không trăm</em> ở bậc dưới, và các
 </script>
 
 <footer>
-  MIT © caovanthanh203 · npm: <a href="https://www.npmjs.com/package/vietnamese-number-to-words">vietnamese-number-to-words</a> · mã nguồn: <a href="https://github.com/caovanthanh203/vietnamese-number-to-words">GitHub</a>
+  MIT © caovanthanh203 · npm: <a href="https://www.npmjs.com/package/vietnamese-number-to-words">vietnamese-number-to-words</a> · source: <a href="https://github.com/caovanthanh203/vietnamese-number-to-words">GitHub</a>
 </footer>
 </body>
 </html>
