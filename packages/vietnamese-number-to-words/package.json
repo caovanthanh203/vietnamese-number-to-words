@@ -1,0 +1,80 @@
+{
+  "name": "vietnamese-number-to-words",
+  "version": "1.1.0",
+  "description": "Convert number to Vietnamese words — đọc số thành chữ, số tiền bằng chữ: 1234567 -> \"Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy\". Zero-dependency VND amount in words for invoices, ESM+CJS+TypeScript+BigInt, CLI.",
+  "keywords": [
+    "vietnamese-number-to-words",
+    "vietnamese",
+    "vietnamese-numbers",
+    "number-to-words",
+    "numbers-to-words",
+    "amount-in-words",
+    "currency-in-words",
+    "so-thanh-chu",
+    "so thanh chu",
+    "doc so thanh chu",
+    "doc-so-thanh-chu",
+    "doc so",
+    "doc-so",
+    "docso",
+    "chuyen so thanh chu",
+    "so tien bang chu",
+    "so-tien-bang-chu",
+    "doc so tien",
+    "doc so tien vnd",
+    "vnd",
+    "vietnamese-dong",
+    "currency",
+    "money",
+    "invoice",
+    "hoa-don",
+    "hợp đồng",
+    "hop-dong",
+    "documents",
+    "bigint",
+    "zero-dependency",
+    "cli",
+    "typescript"
+  ],
+  "homepage": "https://www.npmjs.com/package/vietnamese-number-to-words",
+  "license": "MIT",
+  "author": {
+    "name": "caovanthanh203",
+    "url": "https://www.npmjs.com/~caovanthanh203"
+  },
+  "type": "module",
+  "main": "./src/core.cjs",
+  "module": "./src/index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/core.cjs",
+      "default": "./src/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "vietnamese-number-to-words": "bin/cli.mjs",
+    "docso": "bin/cli.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "index.d.ts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=14"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

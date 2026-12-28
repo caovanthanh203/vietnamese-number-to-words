@@ -1,0 +1,61 @@
+{
+  "name": "vietnamese-date-words",
+  "version": "1.0.0",
+  "description": "Đọc ngày tháng năm bằng chữ tiếng Việt (date to Vietnamese words): \"2025-03-15\" -> \"Ngày mười lăm tháng ba năm hai nghìn không trăm hai mươi lăm\", kèm thứ trong tuần, tháng/năm bằng chữ — dùng cho hợp đồng, hoá đơn, giấy tờ. ESM+CJS+TypeScript.",
+  "keywords": [
+    "vietnamese-date-words",
+    "date-to-words",
+    "ngay-thang-nam-bang-chu",
+    "ngay thang nam bang chu",
+    "doc ngay thang nam",
+    "doc ngay",
+    "ngay-bang-chu",
+    "vietnamese-date",
+    "vietnamese",
+    "date-vietnamese",
+    "vietnamese-number-to-words",
+    "hop-dong",
+    "contract",
+    "invoice",
+    "typescript",
+    "zero-dependency"
+  ],
+  "homepage": "https://www.npmjs.com/package/vietnamese-date-words",
+  "license": "MIT",
+  "author": {
+    "name": "caovanthanh203",
+    "url": "https://www.npmjs.com/~caovanthanh203"
+  },
+  "type": "module",
+  "main": "./src/core.cjs",
+  "module": "./src/index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/core.cjs",
+      "default": "./src/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "vietnamese-number-to-words": "^1.1.0"
+  },
+  "engines": {
+    "node": ">=14"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

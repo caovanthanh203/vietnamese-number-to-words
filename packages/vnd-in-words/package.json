@@ -1,0 +1,62 @@
+{
+  "name": "vnd-in-words",
+  "version": "1.0.0",
+  "description": "Đọc số tiền VND bằng chữ cho hoá đơn, hợp đồng, phiếu thu/chi: 2000000 -> \"Hai triệu đồng chẵn\", \"HAI TRIỆU ĐỒNG CHẴN\", hỗ trợ phần lẻ (xu), số âm (Âm/Nợ), làm tròn, formatVnd(). Zero-dependency, ESM+CJS+TypeScript.",
+  "keywords": [
+    "vnd",
+    "vnd-in-words",
+    "amount-in-words",
+    "currency-in-words",
+    "so-tien-bang-chu",
+    "so tien bang chu",
+    "doc so tien",
+    "doc so tien vnd",
+    "tien-bang-chu",
+    "vietnamese-dong",
+    "vietnamese-money-words",
+    "hoa-don",
+    "invoice",
+    "hop-dong",
+    "contract",
+    "vietnamese",
+    "number-to-words",
+    "vietnamese-number-to-words",
+    "zero-dependency",
+    "typescript"
+  ],
+  "homepage": "https://www.npmjs.com/package/vnd-in-words",
+  "license": "MIT",
+  "author": {
+    "name": "caovanthanh203",
+    "url": "https://www.npmjs.com/~caovanthanh203"
+  },
+  "type": "module",
+  "main": "./src/core.cjs",
+  "module": "./src/index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/core.cjs",
+      "default": "./src/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=14"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

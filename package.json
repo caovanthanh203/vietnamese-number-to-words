@@ -1,68 +1,25 @@
 {
-  "name": "vietnamese-number-to-words",
-  "version": "1.0.5",
-  "description": "Convert numbers to Vietnamese words (số thành chữ): 1234567 -> \"Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy\". Zero-dependency VND amount in words for invoices; ESM+CJS, TypeScript, BigInt, CLI.",
-  "keywords": [
-    "vietnamese-number-to-words",
-    "number-to-words",
-    "numbers-to-words",
-    "vietnamese",
-    "vietnamese-numbers",
-    "number-to-vietnamese-words",
-    "vietnamese-number-spelling",
-    "read-numbers-in-vietnamese",
-    "vietnamese-numerals",
-    "vnd-in-words",
-    "vietnamese-currency",
-    "amount-in-words",
-    "currency-to-words",
-    "money-to-words",
-    "invoice-amount-in-words",
-    "doc-so",
-    "doc-so-thanh-chu",
-    "so-thanh-chu",
-    "doc-so-tien",
-    "tien-viet-nam",
-    "vnd",
-    "currency",
-    "invoice",
-    "accounting",
-    "bigint",
-    "typescript",
-    "cli",
-    "no-dependencies"
+  "name": "vn-text-kit-monorepo",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Monorepo (hub) cho hệ sinh thái package tiếng Việt: số thành chữ, tiền bằng chữ, chữ thành số, ngày tháng bằng chữ.",
+  "workspaces": [
+    "packages/*"
   ],
-  "homepage": "https://www.npmjs.com/package/vietnamese-number-to-words",
-  "license": "MIT",
-  "author": "caovanthanh203",
-  "type": "module",
-  "main": "./src/core.cjs",
-  "module": "./src/index.mjs",
-  "types": "./index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./index.d.ts",
-      "import": "./src/index.mjs",
-      "require": "./src/core.cjs"
-    },
-    "./package.json": "./package.json"
+  "scripts": {
+    "test": "node --test packages/*/test/",
+    "test:core": "npm run test -w vietnamese-number-to-words",
+    "seo": "node scripts/seo-audit.mjs",
+    "pack:all": "node scripts/pack-all.mjs",
+    "publish:dry": "bash scripts/publish.sh --dry-run",
+    "publish:all": "bash scripts/publish.sh"
   },
-  "bin": {
-    "vietnamese-number-to-words": "bin/cli.mjs",
-    "docso": "bin/cli.mjs"
-  },
-  "files": [
-    "src",
-    "bin",
-    "index.d.ts",
-    "README.md",
-    "LICENSE"
-  ],
   "engines": {
     "node": ">=14"
   },
-  "scripts": {
-    "test": "node --test test/"
-  },
-  "sideEffects": false
+  "license": "MIT",
+  "author": {
+    "name": "caovanthanh203",
+    "url": "https://www.npmjs.com/~caovanthanh203"
+  }
 }

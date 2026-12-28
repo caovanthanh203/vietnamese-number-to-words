@@ -1,0 +1,68 @@
+{
+  "name": "so-thanh-chu",
+  "version": "1.0.0",
+  "description": "Đọc số thành chữ tiếng Việt (doc so thanh chu): 1234567 -> \"Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy\". API ngắn gọn docSo()/docTien() + CLI, zero-dependency, ESM+CJS+TypeScript.",
+  "keywords": [
+    "so-thanh-chu",
+    "so thanh chu",
+    "doc so thanh chu",
+    "doc-so-thanh-chu",
+    "doc so",
+    "doc-so",
+    "docso",
+    "chuyen so thanh chu",
+    "so tien bang chu",
+    "so-tien-bang-chu",
+    "doc so tien",
+    "vietnamese-number-to-words",
+    "vietnamese",
+    "number-to-words",
+    "amount-in-words",
+    "vnd",
+    "tien-bang-chu",
+    "cli",
+    "typescript"
+  ],
+  "homepage": "https://www.npmjs.com/package/so-thanh-chu",
+  "license": "MIT",
+  "author": {
+    "name": "caovanthanh203",
+    "url": "https://www.npmjs.com/~caovanthanh203"
+  },
+  "type": "module",
+  "main": "./src/core.cjs",
+  "module": "./src/index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/core.cjs",
+      "default": "./src/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "sothanhchu": "bin/cli.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "vietnamese-number-to-words": "^1.1.0"
+  },
+  "engines": {
+    "node": ">=14"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,163 +1,95 @@
-# Vietnamese Number to Words — Convert Numbers to Vietnamese Words (JavaScript & TypeScript)
+# Vietnamese number & text kit — monorepo (npm workspaces)
 
-[![npm version](https://img.shields.io/npm/v/vietnamese-number-to-words.svg)](https://www.npmjs.com/package/vietnamese-number-to-words)
-[![npm downloads](https://img.shields.io/npm/dm/vietnamese-number-to-words.svg)](https://www.npmjs.com/package/vietnamese-number-to-words)
-[![bundle size](https://img.shields.io/bundlephobia/minzip/vietnamese-number-to-words.svg)](https://bundlephobia.com/package/vietnamese-number-to-words)
-[![license](https://img.shields.io/npm/l/vietnamese-number-to-words.svg)](./LICENSE)
+Hệ sinh thái package JS/TS tiếng Việt, mỗi package là **một node độc lập** trên npm,
+cài riêng hoặc dùng kèm nhau. Tất cả: **zero-dependency, ESM + CJS + TypeScript, MIT**.
 
-**vietnamese-number-to-words** converts an integer into Vietnamese words — *number to words in Vietnamese* (`số thành chữ`, `đọc số thành chữ`) in **one function, zero dependencies, no build step**. It is built for **VND amounts in words**, invoices, receipts, contracts, accounting vouchers, payroll and any app that must print an amount in Vietnamese words instead of digits.
-
-```js
-import { toWords } from 'vietnamese-number-to-words';
-
-toWords(1234567);
-// 'Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy'
-```
-
-Works in Node.js (ESM + CommonJS), TypeScript, Bun, Deno and bundlers (Vite, webpack, esbuild). Supports `number`, `bigint` and pre-formatted strings like `"1.234.567"`, up to **21 digits**.
-
-## Features
-
-- **Correct Vietnamese reading rules**: `lẻ` / `linh`, `mốt` (`21` → *hai mươi mốt*), `lăm` (`15` → *mười lăm*), `tư` (optional), explicit `không trăm` for middle groups, and full scales `nghìn / triệu / tỷ / nghìn tỷ / triệu tỷ / tỷ tỷ`.
-- **No silent rounding**: integers only — passing `1.5` throws instead of truncating, so invoice totals never get mis-read.
-- **BigInt support**: read numbers above `Number.MAX_SAFE_INTEGER` (public debt, population, billions).
-- **~4 KB, zero dependencies**: ESM + CJS + TypeScript declarations + a CLI.
-- **Currency helper**: `toWordsCurrency(500000)` → `'Năm trăm nghìn đồng'`.
-- **Tree-shakeable** (`sideEffects: false`), Node.js >= 14.
-
-## Installation
-
-```bash
-npm i vietnamese-number-to-words
-# pnpm add vietnamese-number-to-words
-# yarn add vietnamese-number-to-words
-# bun add vietnamese-number-to-words
-```
-
-## Quick start
-
-ESM / TypeScript:
-
-```ts
-import { toWords, toWordsCurrency } from 'vietnamese-number-to-words';
-
-toWords(0);            // 'Không'
-toWords(21);           // 'Hai mươi mốt'
-toWords(105);          // 'Một trăm lẻ năm'
-toWords(-5000);        // 'Âm năm nghìn'
-toWords(1234, { unit: 'đồng' });      // 'Một nghìn hai trăm ba mươi bốn đồng'
-toWordsCurrency(500000);              // 'Năm trăm nghìn đồng'
-toWordsCurrency(500000, 'VNĐ');       // 'Năm trăm nghìn VNĐ'
-toWords(1234567890123456789n);        // BigInt, 19 digits
-```
-
-CommonJS:
-
-```js
-const { toWords } = require('vietnamese-number-to-words');
-console.log(toWords(1234567));
-// Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy
-```
-
-Browser / bundler:
-
-```js
-import toWords from 'vietnamese-number-to-words'; // default export = toWords
-toWords(2500000); // 'Hai triệu năm trăm nghìn'
-```
-
-## API
-
-### `toWords(input, options?) → string`
-
-| parameter | type | description |
+| Node (package npm) | Việc | Cài |
 | --- | --- | --- |
-| `input` | `number \| bigint \| string` | Integer to read. Strings may contain thousands separators `1.234.567` / `1,234,567`, spaces or `_`. |
-| `options.capitalize` | `boolean` | Capitalize the first letter (default `true`). |
-| `options.upperFirst` | `boolean` | Legacy alias of `capitalize`. |
-| `options.unit` | `string` | Append a unit: `'đồng'`, `'người'`, `'tấn'`, `'VNĐ'`… |
-| `options.fourAsTu` | `boolean` | Read `24` as *hai mươi tư* instead of *hai mươi bốn* (default `false`). |
-
-### `toWordsCurrency(input, unit = 'đồng') → string`
-
-Shortcut for `toWords(input, { unit })`:
+| [`vietnamese-number-to-words`](packages/vietnamese-number-to-words) | số → chữ (engine gốc, 21 chữ số, CLI `docso`) | `npm i vietnamese-number-to-words` |
+| [`so-thanh-chu`](packages/so-thanh-chu) | bí danh tiếng Việt `docSo()` / `docTien()` + CLI `sothanhchu` | `npm i so-thanh-chu` |
+| [`vnd-in-words`](packages/vnd-in-words) | số tiền cho hoá đơn/hợp đồng: IN HOA, "đồng chẵn", xu, số âm, `formatVnd()` | `npm i vnd-in-words` |
+| [`vietnamese-words-to-number`](packages/vietnamese-words-to-number) | chữ → số (parser ngược, chịu được chữ không dấu) | `npm i vietnamese-words-to-number` |
+| [`vietnamese-date-words`](packages/vietnamese-date-words) | ngày tháng năm bằng chữ + thứ trong tuần | `npm i vietnamese-date-words` |
 
 ```js
-toWordsCurrency(500000);        // 'Năm trăm nghìn đồng'
-toWordsCurrency(500000, 'VNĐ'); // 'Năm trăm nghìn VNĐ'
+// Toàn bộ hệ sinh thái trong 1 ví dụ
+import { dateToWords } from 'vietnamese-date-words';
+import { vndInWordsUpper } from 'vnd-in-words';
+
+dateToWords('2025-03-15');  // Ngày mười lăm tháng ba năm hai nghìn không trăm hai mươi lăm
+vndInWordsUpper(2500000);   // HAI TRIỆU NĂM TRĂM NGHÌN ĐỒNG CHẴN
 ```
 
-### Errors
+## Cấu trúc
 
-```js
-toWords(1.5);               // TypeError: Chỉ nhận số nguyên. Hãy làm tròn trước khi đọc…
-toWords('abc');             // TypeError: Không phải số nguyên hợp lệ: abc
-toWords('1'.repeat(25));    // RangeError: Số quá lớn (tối đa 21 chữ số)
+```
+packages/
+  vietnamese-number-to-words/   # node gốc: số → chữ (không phụ thuộc gì)
+  so-thanh-chu/                 # phụ thuộc node gốc: alias tiếng Việt + CLI
+  vnd-in-words/                 # độc lập (engine tự chứa): hoá đơn / hợp đồng
+  vietnamese-words-to-number/   # độc lập: chữ → số
+  vietnamese-date-words/        # phụ thuộc node gốc: ngày tháng bằng chữ
+scripts/
+  publish.sh        # publish các package có version mới (theo thứ tự phụ thuộc)
+  pack-all.mjs      # npm pack tất cả để soát kích thước/file trước khi publish
+  seo-audit.mjs     # chấm điểm SEO từng package + (--npm) hạng npm search & downloads
+docs/               # landing page tĩnh (SEO Google) + sitemap/robots
 ```
 
-## CLI
+## Lệnh
 
 ```bash
-npx vietnamese-number-to-words 1234567
-# Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy
-
-npx vietnamese-number-to-words 2500000 --unit
-# Hai triệu năm trăm nghìn đồng
-
-printf '1005\n1000000\n' | npx vietnamese-number-to-words
-# Một nghìn không trăm lẻ năm
-# Một triệu
+npm install            # link các workspace (node_modules/<package> -> packages/<package>)
+npm test               # chạy test toàn bộ package (node --test)
+npm run seo            # chấm điểm SEO nội bộ
+node scripts/seo-audit.mjs --npm   # kèm xếp hạng npm search + downloads thật
+npm run pack:all       # đóng gói thử ra dist/
+npm run publish:dry    # publish thử (không gửi lên npm)
+npm run publish:all    # publish thật (cần token /data/secrets/npm/token.txt)
 ```
 
-The `docso` binary is an alias of the same CLI.
+## Thêm node mới (mở rộng ecosystem)
 
-## Examples: number → Vietnamese words
+1. `mkdir -p packages/<ten-package>/{src,test}` rồi tạo `package.json` noi theo các package sẵn có:
+   `type: module`, `main: ./src/core.cjs`, `module: ./src/index.mjs`, `types: ./index.d.ts`,
+   `exports` có cả `import` + `require` + `types`, `files`, `sideEffects: false`,
+   `publishConfig.access = public`.
+2. Viết engine trong `src/core.cjs` (CJS thuần, không dependency), wrapper `src/index.mjs` (ESM re-export),
+   `index.d.ts`, `test/*.test.mjs` dùng `node:test`.
+3. Thêm README theo khuôn SEO: H1 = tên package, badge, 1 câu mô tả từ khoá, install, code mẫu,
+   bảng API, FAQ (câu hỏi đúng kiểu người ta search), bảng "Hệ sinh thái" cross-link các node khác.
+4. Thêm vào mảng `ORDER` trong `scripts/publish.sh` (đúng thứ tự phụ thuộc) và `TARGET_QUERIES`
+   trong `scripts/seo-audit.mjs`.
+5. `npm test` → `npm run seo` → `npm run pack:all` → `npm run publish:all`.
 
-| Number | Vietnamese words |
-| --- | --- |
-| `0` | Không |
-| `10` | Mười |
-| `15` | Mười lăm |
-| `21` | Hai mươi mốt |
-| `101` | Một trăm lẻ một |
-| `1005` | Một nghìn không trăm lẻ năm |
-| `1000005` | Một triệu không trăm lẻ năm |
-| `1234567890` | Một tỷ hai trăm ba mươi bốn triệu năm trăm sáu mươi bảy nghìn tám trăm chín mươi |
-| `9007199254740993n` | Chín triệu tỷ không trăm lẻ bảy nghìn tỷ một trăm chín mươi chín tỷ hai trăm năm mươi bốn triệu bảy trăm bốn mươi nghìn chín trăm chín mươi ba |
+## SEO: làm sao để package "lên" trên npm
 
-## FAQ
+Đã làm trong 1.1.0 (đo bằng `scripts/seo-audit.mjs`) và việc còn lại:
 
-**How do I convert a number to Vietnamese words in JavaScript?**
-Call `toWords(1234567)` — it returns `'Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy'`. No configuration needed.
+**Đã tối ưu**
+- `description` mở đầu bằng truy vấn đúng: *convert number to Vietnamese words / đọc số thành chữ / số tiền bằng chữ*
+  (npm search xếp hạng chủ yếu theo **tên + description**, keyword chỉ phụ).
+- `keywords` phủ cả cụm **có dấu, không dấu, có khoảng trắng, viết liền, tiếng Anh và tiếng Việt**
+  (`so thanh chu`, `so-thanh-chu`, `doc so thanh chu`, `amount in words`, `vnd`, `hoa-don`…).
+- README: badge (version/downloads/license/node/types), bảng API + options, bảng **so sánh với package khác**
+  (`read-vietnamese-number`, `to-words`), FAQ, danh sách quy tắc tiếng Việt, cross-link toàn hệ sinh thái.
+- Package metadata: `types`, `exports` (import+require+types), `sideEffects:false`, `files`,
+  `engines`, `author` (object), `homepage`, `license`, test đầy đủ, CHANGELOG.
+- **Chiến lược node**: mỗi truy vấn lớn một package (`so-thanh-chu`, `vnd-in-words`,
+  `vietnamese-words-to-number`, `vietnamese-date-words`) → tăng "diện tích" xuất hiện trên npm search,
+  các node cross-link nhau (tín hiệu liên quan + traffic chéo).
 
-**How do I print a VND amount in words on an invoice?**
-Use `toWordsCurrency(total)` (default unit `'đồng'`) or `toWords(total, { unit: 'đồng' })`. Round first with `Math.round` if the amount has decimals — the library refuses decimals on purpose.
-
-**Does it support numbers larger than `Number.MAX_SAFE_INTEGER`?**
-Yes. Pass a `bigint` (`toWords(9007199254740993n)`) or a digit string. The limit is 21 digits.
-
-**Does it work with TypeScript?**
-Yes, the package ships `index.d.ts` with `ToWordsOptions`, and `exports` maps `types` for both `import` and `require`.
-
-**Can it output `linh` instead of `lẻ` (northern style)?**
-`lẻ` follows the southern convention. If you need `linh`, open an issue — it is a one-line change and can ship as an option.
-
-**How do I read `24` as “hai mươi tư”?**
-`toWords(24, { fourAsTu: true })`.
-
-**Does it work in the browser?**
-Yes, it is plain JavaScript with no Node APIs; bundle it with any bundler or load the ESM file directly.
-
-**What about decimal money (e.g. 1.500,75 đồng)?**
-Decimals are rejected. Split the amount: `toWords(1500)` + `'phẩy'` + `toWords(75)` or round to the smallest unit you invoice.
-
-## Tiếng Việt (tóm tắt)
-
-Đọc số nguyên thành chữ tiếng Việt: `1234567` → *Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy*. Xử lý `lẻ`, `mốt`, `lăm`, `không trăm`, hỗ trợ `bigint` tới 21 chữ số, zero dependency, ESM + CJS + TypeScript, có CLI (`npx vietnamese-number-to-words 1234567`). Dùng cho hoá đơn, hợp đồng, phiếu thu/phiếu chi, chứng từ kế toán, đọc số tiền VND.
-
-```bash
-npm i vietnamese-number-to-words
-```
+**Việc còn lại để lên nhanh hơn (cần người dùng làm)**
+- Tạo **GitHub repo** rồi điền `repository`, `bugs`, `homepage` cho từng package
+  (npm quality score + backlink + người dùng tin hơn). Hiện máy này chưa có key GitHub.
+- Bật **GitHub Pages cho `docs/`** → homepage trỏ về trang thật (thay vì trang npmjs),
+  submit `docs/sitemap.xml` lên Google Search Console.
+- Viết 1 bài blog hướng dẫn ("đọc số tiền thành chữ trong JS") trỏ về package;
+  trả lời câu hỏi trên Stack Overflow / Viblo / Facebook group JS Việt Nam kèm link.
+- Ra bản mới đều đặn (npm search có tính "maintenance"): bug fix nhỏ + CHANGELOG.
+- **Downloads** là yếu tố xếp hạng lớn nhất mà npm không cho phép "mua": cách hiệu quả là
+  `npx docso`/`npx sothanhchu` trong bài viết, và cross-link từ các node trong hệ sinh thái
+  (package `so-thanh-chu` kéo theo `vietnamese-number-to-words` và ngược lại).
 
 ## License
 

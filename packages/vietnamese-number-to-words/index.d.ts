@@ -5,6 +5,8 @@ export interface ToWordsOptions {
   upperFirst?: boolean;
   /** Thêm đơn vị sau cùng, vd "đồng", "người", "tấn". */
   unit?: string;
+  /** Đọc 24 thành "hai mươi tư" thay vì "hai mươi bốn". */
+  fourAsTu?: boolean;
 }
 
 /** Đọc số nguyên thành chữ tiếng Việt. */

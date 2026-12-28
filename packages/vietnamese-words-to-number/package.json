@@ -1,0 +1,58 @@
+{
+  "name": "vietnamese-words-to-number",
+  "version": "1.0.0",
+  "description": "Đọc chữ tiếng Việt thành số (words to number, ngược của số thành chữ): \"Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy\" -> 1234567. Nhận chữ có dấu hoặc không dấu, âm, rưỡi, phẩy; BigInt; ESM+CJS+TypeScript; zero-dependency.",
+  "keywords": [
+    "vietnamese-words-to-number",
+    "words-to-number",
+    "chu-thanh-so",
+    "chu thanh so",
+    "doc chu thanh so",
+    "chuyen chu thanh so",
+    "vietnamese-number-to-words",
+    "vietnamese",
+    "number-to-words",
+    "reverse",
+    "parser",
+    "vnd",
+    "so-tien-bang-chu",
+    "bigint",
+    "zero-dependency",
+    "typescript"
+  ],
+  "homepage": "https://www.npmjs.com/package/vietnamese-words-to-number",
+  "license": "MIT",
+  "author": {
+    "name": "caovanthanh203",
+    "url": "https://www.npmjs.com/~caovanthanh203"
+  },
+  "type": "module",
+  "main": "./src/core.cjs",
+  "module": "./src/index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/core.cjs",
+      "default": "./src/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=14"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}
