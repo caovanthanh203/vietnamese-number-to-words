@@ -3,6 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/vietnamese-date-words.svg)](https://www.npmjs.com/package/vietnamese-date-words)
 [![npm downloads](https://img.shields.io/npm/dm/vietnamese-date-words.svg)](https://www.npmjs.com/package/vietnamese-date-words)
 [![license](https://img.shields.io/npm/l/vietnamese-date-words.svg)](./LICENSE)
+[![github](https://img.shields.io/badge/github-source-181717?logo=github)](https://github.com/caovanthanh203/vietnamese-number-to-words)
 
 **Đọc ngày tháng năm bằng chữ tiếng Việt (ngay thang nam bang chu)** — dùng cho hợp đồng, hoá đơn, giấy tờ.
 
@@ -77,6 +78,8 @@ dateToWords('29/02/2025');    // throws RangeError (2025 không nhuận)
 | [`vnd-in-words`](https://www.npmjs.com/package/vnd-in-words) | số tiền cho hoá đơn/hợp đồng |
 | [`vietnamese-words-to-number`](https://www.npmjs.com/package/vietnamese-words-to-number) | chữ → số |
 | `vietnamese-date-words` | **package này** — ngày tháng năm bằng chữ |
+
+- Mã nguồn (monorepo): [github.com/caovanthanh203/vietnamese-number-to-words](https://github.com/caovanthanh203/vietnamese-number-to-words/tree/main/packages/vietnamese-date-words) — báo lỗi/đề xuất tại [Issues](https://github.com/caovanthanh203/vietnamese-number-to-words/issues)
 
 ## License
 

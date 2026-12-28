@@ -3,6 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/so-thanh-chu.svg)](https://www.npmjs.com/package/so-thanh-chu)
 [![npm downloads](https://img.shields.io/npm/dm/so-thanh-chu.svg)](https://www.npmjs.com/package/so-thanh-chu)
 [![license](https://img.shields.io/npm/l/so-thanh-chu.svg)](./LICENSE)
+[![github](https://img.shields.io/badge/github-source-181717?logo=github)](https://github.com/caovanthanh203/vietnamese-number-to-words)
 
 **Đọc số thành chữ tiếng Việt (doc so thanh chu)** — API ngắn gọn cho dev Việt:
 `docSo(1234567)` → `"Một triệu hai trăm ba mươi bốn nghìn năm trăm sáu mươi bảy"`
@@ -73,6 +74,8 @@ hoặc `npx sothanhchu 25000 -u` để thêm `"đồng"`.
 | [`vnd-in-words`](https://www.npmjs.com/package/vnd-in-words) | số tiền hoá đơn: IN HOA, "đồng chẵn", xu, số âm |
 | [`vietnamese-words-to-number`](https://www.npmjs.com/package/vietnamese-words-to-number) | chữ → số |
 | [`vietnamese-date-words`](https://www.npmjs.com/package/vietnamese-date-words) | ngày tháng năm bằng chữ |
+
+- Mã nguồn (monorepo): [github.com/caovanthanh203/vietnamese-number-to-words](https://github.com/caovanthanh203/vietnamese-number-to-words/tree/main/packages/so-thanh-chu) — báo lỗi/đề xuất tại [Issues](https://github.com/caovanthanh203/vietnamese-number-to-words/issues)
 
 ## License
 

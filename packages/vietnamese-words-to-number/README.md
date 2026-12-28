@@ -3,6 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/vietnamese-words-to-number.svg)](https://www.npmjs.com/package/vietnamese-words-to-number)
 [![npm downloads](https://img.shields.io/npm/dm/vietnamese-words-to-number.svg)](https://www.npmjs.com/package/vietnamese-words-to-number)
 [![license](https://img.shields.io/npm/l/vietnamese-words-to-number.svg)](./LICENSE)
+[![github](https://img.shields.io/badge/github-source-181717?logo=github)](https://github.com/caovanthanh203/vietnamese-number-to-words)
 
 **Đọc chữ tiếng Việt thành số (chữ thành số, words to number)** — chiều ngược của
 [`vietnamese-number-to-words`](https://www.npmjs.com/package/vietnamese-number-to-words).
@@ -80,6 +81,8 @@ Dùng `{ strict: true }` (mặc định) để ném lỗi khi gặp từ không 
 | [`vnd-in-words`](https://www.npmjs.com/package/vnd-in-words) | số tiền cho hoá đơn/hợp đồng |
 | `vietnamese-words-to-number` | **package này** — chữ → số |
 | [`vietnamese-date-words`](https://www.npmjs.com/package/vietnamese-date-words) | ngày tháng năm bằng chữ |
+
+- Mã nguồn (monorepo): [github.com/caovanthanh203/vietnamese-number-to-words](https://github.com/caovanthanh203/vietnamese-number-to-words/tree/main/packages/vietnamese-words-to-number) — báo lỗi/đề xuất tại [Issues](https://github.com/caovanthanh203/vietnamese-number-to-words/issues)
 
 ## License
 

@@ -24,7 +24,15 @@
     "zero-dependency",
     "typescript"
   ],
-  "homepage": "https://www.npmjs.com/package/vnd-in-words",
+  "homepage": "https://github.com/caovanthanh203/vietnamese-number-to-words#readme",
+  "bugs": {
+    "url": "https://github.com/caovanthanh203/vietnamese-number-to-words/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caovanthanh203/vietnamese-number-to-words.git",
+    "directory": "packages/vnd-in-words"
+  },
   "license": "MIT",
   "author": {
     "name": "caovanthanh203",

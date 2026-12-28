@@ -1,5 +1,15 @@
 # Vietnamese number & text kit — monorepo (npm workspaces)
 
+[![github](https://img.shields.io/badge/github-source-181717?logo=github)](https://github.com/caovanthanh203/vietnamese-number-to-words)
+[![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![node](https://img.shields.io/badge/node-%3E%3D14-3c873a?logo=node.js&logoColor=white)](https://nodejs.org)
+[![npm packages](https://img.shields.io/badge/npm-5%20packages-cb3837?logo=npm)](https://www.npmjs.com/~caovanthanh203)
+
+**Repo:** <https://github.com/caovanthanh203/vietnamese-number-to-words> ·
+**Landing page:** <https://caovanthanh203.github.io/vietnamese-number-to-words/> ·
+**npm:** 5 package dưới cùng tài khoản <https://www.npmjs.com/~caovanthanh203> ·
+**Issues:** <https://github.com/caovanthanh203/vietnamese-number-to-words/issues>
+
 Hệ sinh thái package JS/TS tiếng Việt, mỗi package là **một node độc lập** trên npm,
 cài riêng hoặc dùng kèm nhau. Tất cả: **zero-dependency, ESM + CJS + TypeScript, MIT**.
 
@@ -80,10 +90,11 @@ npm run publish:all    # publish thật (cần token /data/secrets/npm/token.txt
   các node cross-link nhau (tín hiệu liên quan + traffic chéo).
 
 **Việc còn lại để lên nhanh hơn (cần người dùng làm)**
-- Tạo **GitHub repo** rồi điền `repository`, `bugs`, `homepage` cho từng package
-  (npm quality score + backlink + người dùng tin hơn). Hiện máy này chưa có key GitHub.
-- Bật **GitHub Pages cho `docs/`** → homepage trỏ về trang thật (thay vì trang npmjs),
-  submit `docs/sitemap.xml` lên Google Search Console.
+- ~~Tạo **GitHub repo**, điền `repository`/`bugs`/`homepage` cho từng package~~ ✅ đã làm
+  (repo <https://github.com/caovanthanh203/vietnamese-number-to-words>, mọi package đều trỏ về đây).
+- **Bật GitHub Pages cho `docs/`** (Settings → Pages → Branch `main` / folder `/docs`) →
+  landing page sống tại <https://caovanthanh203.github.io/vietnamese-number-to-words/>,
+  rồi submit `docs/sitemap.xml` lên Google Search Console.
 - Viết 1 bài blog hướng dẫn ("đọc số tiền thành chữ trong JS") trỏ về package;
   trả lời câu hỏi trên Stack Overflow / Viblo / Facebook group JS Việt Nam kèm link.
 - Ra bản mới đều đặn (npm search có tính "maintenance"): bug fix nhỏ + CHANGELOG.

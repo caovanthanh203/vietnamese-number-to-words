@@ -3,6 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/vnd-in-words.svg)](https://www.npmjs.com/package/vnd-in-words)
 [![npm downloads](https://img.shields.io/npm/dm/vnd-in-words.svg)](https://www.npmjs.com/package/vnd-in-words)
 [![license](https://img.shields.io/npm/l/vnd-in-words.svg)](./LICENSE)
+[![github](https://img.shields.io/badge/github-source-181717?logo=github)](https://github.com/caovanthanh203/vietnamese-number-to-words)
 
 **Đọc số tiền VND bằng chữ cho hoá đơn, hợp đồng, phiếu thu/chi (so tien bang chu).**
 
@@ -91,6 +92,8 @@ Muốn bỏ phần lẻ: `{ dropFraction: true }`; muốn làm tròn: `{ round: 
 | `vnd-in-words` | **package này** — số tiền cho hoá đơn/hợp đồng |
 | [`vietnamese-words-to-number`](https://www.npmjs.com/package/vietnamese-words-to-number) | chữ → số |
 | [`vietnamese-date-words`](https://www.npmjs.com/package/vietnamese-date-words) | ngày tháng năm bằng chữ |
+
+- Mã nguồn (monorepo): [github.com/caovanthanh203/vietnamese-number-to-words](https://github.com/caovanthanh203/vietnamese-number-to-words/tree/main/packages/vnd-in-words) — báo lỗi/đề xuất tại [Issues](https://github.com/caovanthanh203/vietnamese-number-to-words/issues)
 
 ## License
 

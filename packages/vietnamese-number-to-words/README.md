@@ -3,6 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/vietnamese-number-to-words.svg)](https://www.npmjs.com/package/vietnamese-number-to-words)
 [![npm downloads](https://img.shields.io/npm/dm/vietnamese-number-to-words.svg)](https://www.npmjs.com/package/vietnamese-number-to-words)
 [![license](https://img.shields.io/npm/l/vietnamese-number-to-words.svg)](./LICENSE)
+[![github](https://img.shields.io/badge/github-source-181717?logo=github)](https://github.com/caovanthanh203/vietnamese-number-to-words)
 [![node](https://img.shields.io/node/v/vietnamese-number-to-words.svg)](https://www.npmjs.com/package/vietnamese-number-to-words)
 [![types](https://img.shields.io/badge/types-TypeScript-blue.svg)](./index.d.ts)
 
@@ -148,6 +149,8 @@ Có — thuần JavaScript, không dùng Node API. Với React Native/Metro, dù
 | [`vnd-in-words`](https://www.npmjs.com/package/vnd-in-words) | Số tiền cho hoá đơn/hợp đồng: IN HOA, "đồng chẵn", xu, số âm, `formatVnd()` |
 | [`vietnamese-words-to-number`](https://www.npmjs.com/package/vietnamese-words-to-number) | Chữ → số (parser ngược) |
 | [`vietnamese-date-words`](https://www.npmjs.com/package/vietnamese-date-words) | Ngày tháng năm bằng chữ + thứ trong tuần |
+
+- Mã nguồn (monorepo): [github.com/caovanthanh203/vietnamese-number-to-words](https://github.com/caovanthanh203/vietnamese-number-to-words/tree/main/packages/vietnamese-number-to-words) — báo lỗi/đề xuất tại [Issues](https://github.com/caovanthanh203/vietnamese-number-to-words/issues)
 
 ## License
 

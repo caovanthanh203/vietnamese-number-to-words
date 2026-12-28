@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://caovanthanh203.github.io/vietnamese-number-to-words/sitemap.xml

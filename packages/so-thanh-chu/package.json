@@ -23,7 +23,15 @@
     "cli",
     "typescript"
   ],
-  "homepage": "https://www.npmjs.com/package/so-thanh-chu",
+  "homepage": "https://github.com/caovanthanh203/vietnamese-number-to-words#readme",
+  "bugs": {
+    "url": "https://github.com/caovanthanh203/vietnamese-number-to-words/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caovanthanh203/vietnamese-number-to-words.git",
+    "directory": "packages/so-thanh-chu"
+  },
   "license": "MIT",
   "author": {
     "name": "caovanthanh203",
